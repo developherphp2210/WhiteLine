@@ -51,23 +51,42 @@
                     </li>
 
                     <li class="menu-item {{( ($index > 10) && ($index < 15) ) ? 'open' : ''}}">
-                            <a href="javascript:void(0);" class="menu-link menu-toggle {{( ($index > 10) && ($index < 15) ) ? 'active' : ''}}">
-                                <span class="material-symbols-outlined menu-icon">people</span>
-                                <span class="title">Anagrafiche</span>
-                            </a>
-                            <ul class="menu-sub">                                
-                                <li class="menu-item">
-                                    <a href="/lista_clienti" class="menu-link {{($index == '11') ? 'active' : ''}}">
-                                        Lista Clienti
-                                    </a>
-                                </li>
-                                <li class="menu-item">
-                                    <a href="/lista_articoli" class="menu-link {{($index == '12') ? 'active' : ''}}">
-                                        Lista Articoli
-                                    </a>
-                                </li>                                
-                            </ul>
-                        </li>
+                        <a href="javascript:void(0);" class="menu-link menu-toggle {{( ($index > 10) && ($index < 15) ) ? 'active' : ''}}">
+                            <span class="material-symbols-outlined menu-icon">people</span>
+                            <span class="title">Anagrafiche</span>
+                        </a>
+                        <ul class="menu-sub">                                
+                            <li class="menu-item">
+                                <a href="/lista_clienti" class="menu-link {{($index == '11') ? 'active' : ''}}">
+                                    Lista Clienti
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="/lista_articoli" class="menu-link {{($index == '12') ? 'active' : ''}}">
+                                    Lista Articoli
+                                </a>
+                            </li>                                
+                        </ul>
+                    </li>
+
+                    <li class="menu-item {{( ($index > 20) && ($index < 25) ) ? 'open' : ''}}">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle {{( ($index > 20) && ($index < 25) ) ? 'active' : ''}}">
+                            <span class="material-symbols-outlined menu-icon">ballot</span>
+                            <span class="title">Ordini</span>
+                        </a>
+                        <ul class="menu-sub">                                
+                            <li class="menu-item">
+                                <a href="/nuovo_ordine" class="menu-link {{($index == '21') ? 'active' : ''}}">
+                                    Nuovo Ordine
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="/lista_ordini" class="menu-link {{($index == '22') ? 'active' : ''}}">
+                                    Lista Ordini
+                                </a>
+                            </li>                                
+                        </ul>
+                    </li>
                 </ul>
             </aside>
         </div>

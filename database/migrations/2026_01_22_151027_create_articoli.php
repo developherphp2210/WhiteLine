@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('colore');
             $table->string('taglia');
             $table->string('image',20)->nullable();
+            $table->decimal('prezzo')->default(0);
             $table->timestamps();
         });
     }

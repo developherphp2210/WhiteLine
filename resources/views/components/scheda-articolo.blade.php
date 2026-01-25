@@ -73,47 +73,12 @@
                         </div>
                         <div class="col-lg-4">
                             <div class="card bg-white p-20 rounded-10 border border-white mb-4">
-                                <h3 class="mb-20">Privacy Policy</h3>
-                                <form>
-                                    <div class="mb-12">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                                            <label class="form-check-label fs-16" for="flexCheckDefault">
-                                                Allow users to show your email
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="mb-12">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault2">
-                                            <label class="form-check-label fs-16" for="flexCheckDefault2">
-                                                Allow users to show your experiences
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="mb-20">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault3">
-                                            <label class="form-check-label fs-16" for="flexCheckDefault3">
-                                                Allow users to show your followers
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label class="label fs-16 mb-2">Select Your Skills</label>
-                                        <div class="form-floating">
-                                            <select class="form-select form-control" id="floatingSelect12" aria-label="Floating label select example">
-                                                <option selected>Select</option>
-                                                <option value="1">Leadership</option>
-                                                <option value="2">Project Management</option>
-                                                <option value="3">Data Analysis</option>
-                                                <option value="4">Teamwork</option>
-                                                <option value="5">Web Development</option>
-                                            </select>
-                                            <label for="floatingSelect12">Select</label>
-                                        </div>
-                                    </div>
-                                </form>
+                                <h3 class="mb-20">QRCODE</h3>
+                                <div class="d-flex justify-content-center">
+                                    <div class="w-1 h-1">
+                                        {!! $dati['qrcode'] !!}
+                                    </div>                                
+                                </div>                                
                             </div>
                         </div>
                     </div>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Articoli;
 use Illuminate\Http\Request;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class ArticoliController extends Controller
 {
@@ -44,7 +45,8 @@ class ArticoliController extends Controller
      */
     public function show(string $id)
     {
-        $dati['dati'] = Articoli::Show($id);        
+        $dati['dati'] = Articoli::Show($id); 
+        $dati['qrcode'] = QrCode::size(200)->generate('codiceId='.$dati['dati']->id.'&descrizione='.$dati['dati']->descrizione);       
         $title['titolo'] = 'Scheda Articolo';
         $title['index'] = 12;                
         return view('schedaarticolo')->with(['title' => $title,'index' => '12','dati' => $dati]);

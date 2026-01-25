@@ -28,3 +28,13 @@ if (upload){
         reader.readAsDataURL(selectedFile);    
 });
 }
+
+function confermaCli(id,descrizione){
+    var descCli = document.querySelector('#descCli');
+    descCli.value = descrizione;
+    var idCli = document.querySelector('#idCli');
+    idCli.value = id;
+    $('#RicercaClienti').modal('hide');
+    // const MyModal = document.querySelector('#RicercaClienti');
+    // MyModal.modal('hide');
+}

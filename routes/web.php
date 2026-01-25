@@ -3,9 +3,11 @@
 use App\Http\Controllers\ArticoliController;
 use App\Http\Controllers\ClientiController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\TordiniController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\AccesstoWeb;
 use Illuminate\Support\Facades\Route;
+use Termwind\Components\Raw;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,3 +48,6 @@ Route::post('/articoloinsert',[ArticoliController::class,'store']);
 Route::get('/schedaarticolo/{id}',[ArticoliController::class,'show']);
 Route::get('/articolodelete/{id}',[ArticoliController::class,'destroy']);
 Route::post('/articoloupdate/{id}',[ArticoliController::class,'update']);
+
+Route::get('/lista_ordini',[TordiniController::class,'index']);
+Route::get('/nuovo_ordine',[TordiniController::class,'indexNew']);
