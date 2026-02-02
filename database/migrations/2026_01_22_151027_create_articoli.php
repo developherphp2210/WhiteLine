@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('articoli', function (Blueprint $table) {
             $table->id();
             $table->string('codice',20)->index();
+            $table->smallInteger('attivo',1)->default(1);
             $table->string('descrizione');
             $table->string('pellame');
             $table->string('colore');

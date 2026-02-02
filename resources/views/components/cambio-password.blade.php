@@ -23,7 +23,7 @@
                     <div class="social-profile">
                         <div class="card border-0 bg-white rounded-10 mb-4">
                             <div class="position-relative">
-                                <img src="../../../images/profile-big-cover.jpg" class="rounded-top-3 w-100" alt="profile-cover">
+                                <img src="{{ asset('/images/profile-big-cover.jpg')}}" class="rounded-top-3 w-100" alt="profile-cover">
                                 <div class="position-absolute z-1" style="bottom: 20px; right: 20px;">
                                     <!-- <button class="btn btn-primary text-white fs-16 fw-normal hover rounded-1" style="padding: 14px 26px;">
                                         Edit Cover Photo
@@ -53,10 +53,10 @@
 
                                 <ul class="nav nav-tabs profile-tabs border-0 justify-content-center gap-2" id="myTab" role="tablist">
                                     <li class="nav-item" role="presentation">
-                                        <a href="/account/1/{{session('user')->id}}" class="nav-link rounded-0 fs-16 border-0 p-0 bg-transparent text-body ">Profilo</a>
+                                        <a href="{{ url('/account/1/'.session('user')->id)}}" class="nav-link rounded-0 fs-16 border-0 p-0 bg-transparent text-body ">Profilo</a>
                                     </li>
                                     <li class="nav-item" role="presentation">
-                                        <a href="/account/2/{{session('user')->id}}" class="nav-link rounded-0 fs-16 border-0 p-0 bg-transparent text-body active">Cambio Password</a>
+                                        <a href="{{ url('/account/2/'.session('user')->id)}}" class="nav-link rounded-0 fs-16 border-0 p-0 bg-transparent text-body active">Cambio Password</a>
                                     </li>                                    
                                 </ul>
                             </div>
@@ -65,7 +65,7 @@
                     <div class="row">
                         <div class="col-xxl-12 col-xxxl-12">
                             <div class="card bg-white border border-white rounded-10 p-20 mb-4">
-                                <form action="/cambiopassword/{{session('user')->id}}" id="registryform" method="post">
+                                <form action="{{ url('/cambiopassword/'.session('user')->id)}}" id="registryform" method="post">
                                     {{csrf_field()}}
                                     <div class="row">
                                         <div class="col-12 col-xxl-6">

@@ -10,7 +10,7 @@
 
             </div>
 
-            <a href="/nuovoutente" class="text-primary fs-16 text-decoration-none" data-bs-toggle="modal" data-bs-target="#InserisciDati">+ Aggiungi Utente</a>
+            <a href="javascript:void(0)" class="text-primary fs-16 text-decoration-none" data-bs-toggle="modal" data-bs-target="#InserisciDati">+ Aggiungi Utente</a>
         </div>
 
         <div class="default-table-area mx-minus-1 table-contact-list">
@@ -35,7 +35,7 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="flex-shrink-0">
-                                        <img src="../../../images/user15.jpg" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
+                                        <img src="{{ asset('/images/user15.jpg')}}" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
                                     </div>
                                     <div class="flex-grow-1 ms-12">
                                         <h4 class="fw-medium fs-16 mb-0">{{$user->nome.' '.$user->cognome}}</h4>
@@ -49,12 +49,12 @@
                             <td class="text-body">{{($user->type == '0') ? 'Amministratore' : 'Commerciale'}}</td>
                             <td>
                                 <div class="d-flex justify-content-end" style="gap: 12px;">
-                                    <a href="/schedautente/{{$user->id}}">
+                                    <a href="{{ url('/schedautente/'.$user->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Scheda Utente">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
                                         </button>
                                     </a>
-                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l'Utente {{$user->cognome}} ? `)" href="/userdelete/{{$user->id}}">
+                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l'Utente {{$user->cognome}} ? `)" href="{{ url('/userdelete/'.$user->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                         </button>
@@ -101,7 +101,7 @@
                 <h1 class="modal-title fs-5" id="InserisciDatiLabel">Aggiungi nuovo Utente</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="/userinsert" method="post">
+            <form action="{{ url('/userinsert')}}" method="post">
                 {{csrf_field()}}
                 <div class="modal-body">
                     <div class="row">

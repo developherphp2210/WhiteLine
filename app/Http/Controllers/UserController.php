@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Mail\RegistrazioneUtente;
+use App\Models\Clienti;
+use App\Models\Tordini;
 use App\Models\User;
 use App\MyClass\Utility;
 use Illuminate\Http\Request;
@@ -91,6 +93,8 @@ class UserController extends Controller
     {
         $dati['user'] = User::GetMyUserID($id);
         $dati['page'] = $page;
+        $dati['clienti'] = Clienti::GetListUser(session('user')->id);
+        $dati['ordini'] = Tordini::GetListUser(session('user')->id);
         $title['titolo'] = 'Il mio Account';
         $title['index'] = 0;                
         return view('account_page')->with(['title' => $title,'index' => '0','dati' => $dati]);

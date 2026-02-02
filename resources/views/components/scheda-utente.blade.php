@@ -4,7 +4,7 @@
                     </div>
 
                     <div class="card bg-white p-20 rounded-10 border border-white mb-4">
-                        <form action="/userupdate/{{$dati['user']->id}}" method="post" enctype="multipart/form-data">
+                        <form action="{{ url('/userupdate/'.$dati['user']->id)}}" method="post" enctype="multipart/form-data">
                             {{csrf_field()}}
                             <div class="row">
                                 <div class="col-lg-4">

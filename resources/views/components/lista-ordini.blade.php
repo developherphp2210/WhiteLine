@@ -27,13 +27,13 @@
                     <tbody>
                         @foreach($dati['dati'] as $ordine)
                         <tr>
-                            <td class="text-body">#{{$ordine->codice}}</td>
+                            <td class="text-body">#{{$ordine->numero}}</td>
                             <td class="text-body">{{$ordine->descrizione}}</td>
-                            <td class="text-body">{{$ordine->data}}</td>
+                            <td class="text-body">{{date_format(date_create($ordine->data),'d/m/Y')}}</td>
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="flex-shrink-0">
-                                        <img src="../../../storage/{{$ordine->image}}" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
+                                        <img src="{{ asset('/storage/'.$ordine->image)}}" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
                                     </div>
                                     <div class="flex-grow-1 ms-12">
                                         <h4 class="fw-medium fs-16 mb-0">{{$ordine->cliente}}</h4>
@@ -44,12 +44,12 @@
                             <td class="text-body">{{number_format($ordine->totale, 2, ",", ".")}}</td>
                             <td>
                                 <div class="d-flex justify-content-end" style="gap: 12px;">
-                                    <a href="/schedaordine/{{$ordine->id}}">
+                                    <a href="{{ url('/schedaordine/'.$ordine->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Scheda Ordine">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
                                         </button>
                                     </a>
-                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l' Ordine n° {{$ordine->codice}} ? `)" href="/ordinedelete/{{$ordine->id}}">
+                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l' Ordine n° {{$ordine->codice}} ? `)" href="{{ url('/ordinedelete/'.$ordine->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                         </button>
@@ -67,7 +67,7 @@
 <script>
     $(document).ready(function() {
         $('#lista').DataTable({
-            "lengthMenu": [5, 15, 25],
+            "lengthMenu": [25, 50, 100],
             "menu": false,
             "searching": false,
             "ordering": false,

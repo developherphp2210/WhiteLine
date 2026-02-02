@@ -2,13 +2,13 @@
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 mt-1">
                         <h3 class="mb-0">Scheda Cliente</h3>                        
                     </div>
-                    
+                    <form action="{{ url('/clienteupdate/'.$dati['dati']->id)}}" method="post" enctype="multipart/form-data">
+                                    {{csrf_field()}}
                     <div class="row">
                         <div class="col-lg-8">
                             <div class="card bg-white p-20 rounded-10 border border-white mb-4">
                                 <h3 class="mb-20">Informazioni Aziendali</h3>
-                                <form action="/clienteupdate/{{$dati['dati']->id}}" method="post" enctype="multipart/form-data">
-                                    {{csrf_field()}} 
+                                 
                                     <div class="row">
                                         <div class="col-lg-4">
                                             <div class="mb-20">
@@ -20,6 +20,12 @@
                                             <div class="mb-20">
                                                 <label class="label fs-16 mb-2">Ragione Sociale</label>                                                
                                                 <input type="text" class="form-control" name="ragione_sociale" value="{{$dati['dati']->ragione_sociale}}" id="ragione_sociale" placeholder="Ragione Sociale">                                                                                                    
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-8">
+                                            <div class="mb-20">
+                                                <label class="label fs-16 mb-2">Nominativo Referente</label>                                                
+                                                <input type="text" class="form-control" name="nominativo" value="{{$dati['dati']->nominativo}}" id="nominativo" placeholder="Nominativo">                                                                                                    
                                             </div>
                                         </div>
                                         <div class="col-lg-8">
@@ -107,54 +113,22 @@
                                                 <button type="submit" class="btn btn-primary fw-normal text-white">Aggiorna Dati</button>                                                
                                             </div>
                                         </div>
-                                    </div>
-                                </form> 
+                                    </div>                                
                             </div>
                         </div>
                         <div class="col-lg-4">
-                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">
-                                <h3 class="mb-20">Privacy Policy</h3>
-                                <form>
-                                    <div class="mb-12">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                                            <label class="form-check-label fs-16" for="flexCheckDefault">
-                                                Allow users to show your email
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="mb-12">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault2">
-                                            <label class="form-check-label fs-16" for="flexCheckDefault2">
-                                                Allow users to show your experiences
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="mb-20">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault3">
-                                            <label class="form-check-label fs-16" for="flexCheckDefault3">
-                                                Allow users to show your followers
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label class="label fs-16 mb-2">Select Your Skills</label>
-                                        <div class="form-floating">
-                                            <select class="form-select form-control" id="floatingSelect12" aria-label="Floating label select example">
-                                                <option selected>Select</option>
-                                                <option value="1">Leadership</option>
-                                                <option value="2">Project Management</option>
-                                                <option value="3">Data Analysis</option>
-                                                <option value="4">Teamwork</option>
-                                                <option value="5">Web Development</option>
-                                            </select>
-                                            <label for="floatingSelect12">Select</label>
-                                        </div>
-                                    </div>
-                                </form>
+                            <div class="card bg-white p-20 rounded-10 border border-white mb-4">                                
+                                <label class="label fs-16 mb-2">Tipologia Cliente</label>
+                                <div class="form-floating">
+                                    <select class="form-select form-control" name="type" id="floatingSelect12" aria-label="Floating label select example">
+                                        <option {{($dati['dati']->type == 1) ? 'selected' : ''}} value="1">PELLETTERIA</option>
+                                        <option {{($dati['dati']->type == 2) ? 'selected' : ''}} value="2">CALZATURE</option>
+                                        <option {{($dati['dati']->type == 3) ? 'selected' : ''}} value="3">ABBIGLIAMENTO</option>
+                                        <option {{($dati['dati']->type == 4) ? 'selected' : ''}} value="4">ALTRO</option>
+                                    </select>                                    
+                                </div>                                
                             </div>
                         </div>
+                        </form> 
                     </div>
                 </div>

@@ -20,10 +20,17 @@ class Articoli extends Model
         'pellame',
         'colore',
         'taglia',
-        'image'         
+        'image',
+        'attivo',
+        'prezzo'         
     ];
 
     static function GetList()
+    {
+        return Articoli::all();
+    }
+
+    static function GetListFiltri($dati)
     {
         return Articoli::all();
     }
@@ -37,7 +44,8 @@ class Articoli extends Model
                 'descrizione' => $data->descrizione,
                 'pellame' => $data->pellame,
                 'colore' => $data->colore,
-                'taglia' => $data->taglia                    
+                'taglia' => $data->taglia,
+                'prezzo' => str_replace(',','.',$data->prezzo)                 
             ];            
             $result['dati'] = Articoli::create($insert);
             if( $data->hasFile('photo') ) {
@@ -66,7 +74,9 @@ class Articoli extends Model
                 'descrizione' => $data->descrizione,
                 'pellame' => $data->pellame,
                 'colore' => $data->colore,
-                'taglia' => $data->taglia  
+                'taglia' => $data->taglia,
+                'prezzo' => str_replace(',','.',$data->prezzo),
+                'attivo' => ($data->attivo == 'on') ? 1 : 0,  
             ];
             if( $data->hasFile('photo') ) {
                 $path = $data->file('photo')->storeAs('image','art'.$id.'.'.$data->photo->extension());

@@ -1,33 +1,45 @@
 <?php
 namespace App\MyClass;
 
-use App\Models\Cordine;
-use App\Models\Fidelity;
-use App\Models\Impostazioni;
-use App\Models\Indirizzi;
-use App\Models\Pordine;
-use App\Models\Sordine;
-use App\Models\Tordine;
+
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Picqer\Barcode\BarcodeGeneratorPNG;
 
 class MyPdf {
 
-    static function Create(string $ViewName,array $data,string $nome)
-    {             
-        $pdf = Pdf::loadView($ViewName,$data);
-        $pdf = (new self)->CounterPage($pdf);                
-        $pdf->save(storage_path().'/app/public/pdf/'.$nome.'.pdf');        
+    static function Create(string $ViewName,array $data,string $landscape)
+    {
+        $MyPdf =[
+            'dati' => $data
+        ];
+        $pdf = Pdf::loadView($ViewName,$MyPdf);
+        if($landscape == '1'){
+            $pdf->setPaper('A4','landscape');
+        }
+        $pdf = (new self)->CounterPage($pdf);        
         return $pdf;
     }
+
+    // static function CreateOrdine(string $ViewName,array $data,string $landscape)
+    // {
+    //     $MyPdf =[
+    //         'dati' => $data
+    //     ];
+    //     $pdf = Pdf::loadView($ViewName,$MyPdf);
+    //     if($landscape == '1'){
+    //         $pdf->setPaper('A4','landscape');
+    //     }
+    //     $pdf = (new self)->CounterPage($pdf);        
+
+    //     return $pdf;
+    // }
 
     private function CounterPage($pdf)
     {
         $pdf->render();
             // Parameters
-        $x          = 505;
-        $y          = 820;
+        $x          = 490; //505
+        $y          = 800; //820
         $text       = "Pagina {PAGE_NUM} di {PAGE_COUNT}";     
         $font       = $pdf->getFontMetrics()->get_font('Helvetica', 'normal');   
         $size       = 10;    
@@ -41,45 +53,19 @@ class MyPdf {
         return $pdf;
     }
 
-    static function CreatePrinterOrder($id,$type)
-    {
-        $order = Tordine::GetOrderHeader($id);
-        $myorder = [
-             'setting' => Impostazioni::GetList(),
-             'header' => $order,
-             'user' => User::Show($order->user_id),            
-             'address' => ($order->id_indirizzo != '0') ? Indirizzi::Show($order->id_indirizzo) : [],
-             'body' => Cordine::GetOrderBody($id),
-             'payment' => Pordine::Show($id),
-             'shipping' => Sordine::Show($id),
-        ];        
-        switch ($type) {
-            case '1':
-                $generator = new BarcodeGeneratorPNG();                
-                $barcode = base64_encode($generator->getBarcode(session('fidelity')['tessera'], $generator::TYPE_CODE_128));
-                $myorder['barcode'] = $barcode;                 
-                $pdf = (new self)->Create('pdf.tessera',$myorder,'fidelity');
-                $name = 'TesseraFidelity';
-                break;  
-            case '2':
-                $pdf = (new self)->Create('pdf.order',$myorder,'ordine'.$order->id); 
-                $name = 'Ordine'.$order->id;
-                break;                          
-        }                            
-        return $pdf->download($name.'.pdf');
-    }
-        
-    static function CreateTesseraFidelity($userid)
-    {        
-        $user = User::Show($userid);
-        $myorder = [
-            'user' => $user
-        ];        
-        $generator = new BarcodeGeneratorPNG();                
-        $barcode = base64_encode($generator->getBarcode($user->tessera, $generator::TYPE_CODE_128));
-        $myorder['barcode'] = $barcode;                 
-        $pdf = (new self)->Create('pdf.tessera',$myorder,'fidelity');
-        return $pdf->download();
-    }
+    // static function CreatePrinterOrder($id)
+    // {
+    //     $order = Order::GetOrderHeader($id);
+    //     $myorder = [
+    //         'header' => $order,
+    //         'user' => User::Show($order->user_id),            
+    //         'address' => ($order->address_id != '0') ? Address::Show($order->address_id) : [],
+    //         'body' => OrderBody::GetOrderBody($id),
+    //         'payment' => OrderPayment::Show($id),
+    //         'shipping' => OrderShipping::Show($id),
+    //     ];    
+    //     $pdf = (new self)->Create('pdf.order',$myorder);
+    //     return $pdf->download('order'.$id.'.pdf');
+    // }
     
 }

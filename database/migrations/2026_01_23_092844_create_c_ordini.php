@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('c_ordini', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('ordine_id')->index()->unsigned();
-            $table->foreign('ordine_id')->references('id')->on('t_ordini')->onUpdate('restrict')->onDelete('restrict');
+            $table->foreign('ordine_id')->references('id')->on('t_ordini')->onUpdate('cascade')->onDelete('cascade');
             $table->bigInteger('articolo_id')->index()->unsigned();
             $table->foreign('articolo_id')->references('id')->on('articoli')->onUpdate('restrict')->onDelete('restrict');
             $table->decimal('quantita')->default(0);

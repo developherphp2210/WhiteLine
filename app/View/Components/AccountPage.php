@@ -11,9 +11,10 @@ class AccountPage extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public $dati = '';
+    public function __construct($dati)
     {
-        //
+        $this->dati = $dati;
     }
 
     /**

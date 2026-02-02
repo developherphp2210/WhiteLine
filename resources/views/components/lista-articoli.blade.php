@@ -10,7 +10,7 @@
 
             </div>
 
-            <a href="/nuovoutente" class="text-primary fs-16 text-decoration-none" data-bs-toggle="modal" data-bs-target="#InserisciDati">+ Aggiungi Articolo</a>
+            <a href="{{ url('/nuovoutente')}}" class="text-primary fs-16 text-decoration-none" data-bs-toggle="modal" data-bs-target="#InserisciDati">+ Aggiungi Articolo</a>
         </div>
 
         <div class="default-table-area mx-minus-1 table-contact-list">
@@ -23,6 +23,7 @@
                             <th scope="col" class="fw-medium">Pellame</th>
                             <th scope="col" class="fw-medium">Colore</th>
                             <th scope="col" class="fw-medium">Taglia</th>                            
+                            <th scope="col" class="fw-medium">Prezzo</th>
                             <th scope="col" class="fw-medium">Action</th>
                         </tr>
                     </thead>
@@ -33,7 +34,7 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="flex-shrink-0">
-                                        <img src="../../../storage/{{$articolo->image}}" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
+                                        <img src="{{ url('/storage/'.$articolo->image)}}" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
                                     </div>
                                     <div class="flex-grow-1 ms-12">
                                         <h4 class="fw-medium fs-16 mb-0">{{$articolo->descrizione}}</h4>
@@ -43,14 +44,15 @@
                             <td class="text-body">{{$articolo->pellame}}</td>
                             <td class="text-body">{{$articolo->colore}}</td>
                             <td class="text-secondary">{{$articolo->taglia}}</td>                                                        
+                            <td class="text-secondary">{{number_format($articolo->prezzo, 2, ",", ".")}}</td>
                             <td>
                                 <div class="d-flex justify-content-end" style="gap: 12px;">
-                                    <a href="/schedaarticolo/{{$articolo->id}}">
+                                    <a href="{{ url('/schedaarticolo/'.$articolo->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Scheda Articolo">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
                                         </button>
                                     </a>
-                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l' Articolo {{$articolo->descrizione}} ? `)" href="/articolodelete/{{$articolo->id}}">
+                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l' Articolo {{$articolo->descrizione}} ? `)" href="{{ url('/articolodelete/'.$articolo->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                         </button>
@@ -97,7 +99,7 @@
                 <h1 class="modal-title fs-5" id="InserisciDatiLabel">Aggiungi nuovo Articolo</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="/articoloinsert" method="post" enctype="multipart/form-data">
+            <form action="{{ url('/articoloinsert')}}" method="post" enctype="multipart/form-data">
                 {{csrf_field()}}
                 <div class="modal-body">
                     <div class="row">
@@ -143,7 +145,13 @@
                             <label for="taglia">Taglia</label>
                             <input type="text" class="form-control" id="taglia" name="taglia">
                         </div>
-                    </div>                    
+                    </div> 
+                    <div class="row tx-xl-2">
+                        <div class="col-12 col-xl-4 mt-2 mt-xl-0">
+                            <label for="prezzo">Prezzo</label>
+                            <input type="number" min="0" class="form-control" id="prezzo" name="prezzo">                        
+                        </div>
+                    </div>                   
                 </div>
                 <div class="modal-footer">                    
                     <button type="submit" class="btn btn-primary">Memorizza</button>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Articoli;
+use App\Models\Tmporder;
 use Illuminate\Http\Request;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
@@ -50,6 +51,31 @@ class ArticoliController extends Controller
         $title['titolo'] = 'Scheda Articolo';
         $title['index'] = 12;                
         return view('schedaarticolo')->with(['title' => $title,'index' => '12','dati' => $dati]);
+    }
+
+    public function stampa()
+    {
+        $title['titolo'] = 'Stampa Articoli';
+        $title['index'] = 30;                
+        return view('stampaarticoli')->with(['title' => $title,'index' => '30']);
+    }
+
+
+    public function showID(Request $request)
+    {
+        $result = [];            
+        try{            
+            $result['status'] = '200';
+            $result['result'] = 'true';
+            $result['items'] = Articoli::Show($request['articolo_id']);
+            $result['tmpOrder'] = Tmporder::AddOrderId($request); 
+            $result['totali'] = Tmporder::Totali($request['user_id']);                       
+        } catch (\Throwable $th){
+            $result['status'] = '400';
+            $result['result'] = 'false';
+            $result['error'] = $th->getMessage();
+        }           
+        return $result;
     }
 
     /**

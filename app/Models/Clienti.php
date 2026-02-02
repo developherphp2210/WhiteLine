@@ -27,7 +27,9 @@ class Clienti extends Model
         'note',
         'piva',
         'codfisc',
-        'pec'
+        'pec',
+        'type',
+        'nominativo'
     ];
 
     static function GetList()
@@ -38,7 +40,7 @@ class Clienti extends Model
     static function GetListUser($user_id)
     {
         return Clienti::where('clienti_comm.user_id',$user_id)
-                    ->join('clienti_comm','clienti_comm.clienti_id','=','clienti.id')
+                    ->join('clienti_comm','clienti_comm.cliente_id','=','clienti.id')
                     ->get();
     }
 
@@ -58,6 +60,7 @@ class Clienti extends Model
             } else {
                 $result['data'] = Clienti::create([
                     'ragione_sociale' => $data->ragione_sociale,
+                    'nominativo' => $data->nominativo,
                     'email' => $data->email,                                                           
                     'indirizzo' => $data->indirizzo,
                     'citta' => $data->citta,
@@ -65,7 +68,8 @@ class Clienti extends Model
                     'cellulare' => $data->cellulare,
                     'prov' => $data->prov,                    
                     'note' => $data->note,
-                    'piva' => $data->piva,                    
+                    'piva' => $data->piva,
+                    'type' => $data->type                    
                 ]);
                 $result['error'] = 'false';
                 $result['message'] = 'Cliente Registrato Correttamente';
@@ -86,6 +90,7 @@ class Clienti extends Model
             $upd = [
                 'codice' => $data->codice,
                 'ragione_sociale' => $data->ragione_sociale,
+                'nominativo' => $data->nominativo,
                 'email' => $data->email,                                                           
                 'indirizzo' => $data->indirizzo,
                 'citta' => $data->citta,
@@ -95,7 +100,8 @@ class Clienti extends Model
                 'note' => $data->note,
                 'piva' => $data->piva,
                 'codfisc' => $data->codfisc,
-                'pec' => $data->pec
+                'pec' => $data->pec,
+                'type' => $data->type
             ];
             if( $data->hasFile('photo') ) {
                 $path = $data->file('photo')->storeAs('image','user'.$id.'.'.$data->photo->extension());

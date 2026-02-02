@@ -18,79 +18,7 @@
 
                         <div class="col-md-6">
                             <div class="right-header-content mt-3 mt-md-0">
-                                <ul class="d-flex align-items-center justify-content-center justify-content-md-end ps-0 mb-0 list-unstyled">
-                                    <li class="header-right-item language-item">
-                                        <div class="dropdown notifications language">
-                                            <button class="btn btn-secondary dropdown-toggle border-0 p-0 position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <span class="material-symbols-outlined" style="font-size: 19px;">translate</span>
-                                            </button>
-                                            <div class="dropdown-menu dropdown-lg p-0 border-0 dropdown-menu-end">
-                                                <span class="fw-medium fs-16 text-secondary d-block title" style="padding-top: 20px; padding-bottom: 20px;">Choose Language</span>
-                                                <div class="max-h-275" data-simplebar>
-                                                    <div class="notification-menu">
-                                                        <a href="javascript:void(0);" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/usa.png" class="wh-30 rounded-circle" alt="usa">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <span class="text-secondary fw-medium fs-15">English</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu">
-                                                        <a href="javascript:void(0);" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/australia.png" class="wh-30 rounded-circle" alt="australia">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <span class="text-secondary fw-medium fs-15">Australia</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu">
-                                                        <a href="javascript:void(0);" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/spain.png" class="wh-30 rounded-circle" alt="spain">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <span class="text-secondary fw-medium fs-15">Spanish</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu">
-                                                        <a href="javascript:void(0);" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/france.png" class="wh-30 rounded-circle" alt="portugal">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <span class="text-secondary fw-medium fs-15">France</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu mb-0">
-                                                        <a href="javascript:void(0);" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/germany.png" class="wh-30 rounded-circle" alt="Germany">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <span class="text-secondary fw-medium fs-15">Spain</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li>
+                                <ul class="d-flex align-items-center justify-content-center justify-content-md-end ps-0 mb-0 list-unstyled">                                    
                                     <li class="header-right-item light-dark-item">
                                         <div class="light-dark">
                                             <button class="switch-toggle dark-btn p-0 bg-transparent lh-0 border-0" id="switch-toggle">
@@ -99,18 +27,18 @@
                                             </button>
                                         </div>
                                     </li>
-                                    <li class="header-right-item calendar-item">
+                                    <!-- <li class="header-right-item calendar-item">
                                         <div class="dropdown notifications">
                                             <a href="calendar.html" class="btn btn-secondary border-0 p-0 position-relative">
                                                 <span class="material-symbols-outlined" style="font-size: 19px;">calendar_today</span>
                                             </a>
-                                        </div>
-                                    </li>
-                                    <li class="header-right-item messages-item">
+                                        </div> 
+                                    </li> -->
+                                    <!-- <li class="header-right-item messages-item">
                                         <div class="dropdown notifications noti messages">
                                             <button class="btn btn-secondary border-0 p-0 position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <span class="material-symbols-outlined">mail</span>
-                                                <span class="count bg-primary">5</span>
+                                                <span class="count bg-primary"></span>
                                             </button>
                                             <div class="dropdown-menu dropdown-lg p-0 border-0 p-0 dropdown-menu-end">
                                                 <div class="d-flex justify-content-between align-items-center title">
@@ -119,58 +47,20 @@
                                                 </div> 
 
                                                 <div style="max-height: 300px;" data-simplebar>
-                                                    <div class="notification-menu unseen">
-                                                        <a href="chat.html" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/user1.jpg" class="rounded-circle" style="width: 44px; height: 44px;" alt="images">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <p class="fs-16 fw-medium text-secondary mb-2">Jacob Liwiski <span class="fs-14 fw-normal text-body ms-2">35 min ago</span></p>
-                                                                    <span class="fs-14-5 fw-medium d-inline-block" style="line-height: 1.4;">Hey Victor! Could you please...</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu unseen">
-                                                        <a href="chat.html" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/user2.jpg" class="rounded-circle" style="width: 44px; height: 44px;" alt="images">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <p class="fs-16 fw-medium text-secondary mb-2">Angela Carter <span class="fs-14 fw-normal text-body ms-2">1 day ago</span></p>
-                                                                    <span class="fs-14-5 fw-medium d-inline-block" style="line-height: 1.4;">How are you Angela? Would you please...</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu">
-                                                        <a href="chat.html" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <img src="assets/images/user3.jpg" class="rounded-circle" style="width: 44px; height: 44px;" alt="images">
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-10">
-                                                                    <p class="fs-16 fw-medium text-secondary mb-2">Brad Traversy <span class="fs-14 fw-normal text-body ms-2">2 days ago</span></p>
-                                                                    <span class="fs-14-5 fw-medium d-inline-block" style="line-height: 1.4;">Hey Brad Traversy! Could you please...</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
+                                                    
                                                 </div>
 
-                                                <a href="chat.html" class="dropdown-item text-center text-primary d-block view-all fw-medium rounded-bottom-3">
+                                                <a href="javascript:void(0)" class="dropdown-item text-center text-primary d-block view-all fw-medium rounded-bottom-3">
                                                     <span>See All Messages</span>
                                                 </a>
                                             </div>
                                         </div>
-                                    </li>
-                                    <li class="header-right-item">
+                                    </li> -->
+                                    <!-- <li class="header-right-item">
                                         <div class="dropdown notifications noti">
                                             <button class="btn btn-secondary border-0 p-0 position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <span class="material-symbols-outlined">notifications</span>
-                                                <span class="count">3</span>
+                                                <span class="count"></span>
                                             </button>
                                             <div class="dropdown-menu dropdown-lg p-0 border-0 p-0 dropdown-menu-end">
                                                 <div class="d-flex justify-content-between align-items-center title">
@@ -179,58 +69,20 @@
                                                 </div> 
 
                                                 <div style="max-height: 300px;" data-simplebar>
-                                                    <div class="notification-menu unseen">
-                                                        <a href="notifications.html" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <i class="material-symbols-outlined text-primary">sms</i>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-3">
-                                                                    <p class="fs-16 fw-medium text-secondary">You have requested to withdrawal</p>
-                                                                    <span class="fs-14 fw-medium">2 hrs ago</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu unseen">
-                                                        <a href="notifications.html" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <i class="material-symbols-outlined text-info">person</i>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-3">
-                                                                    <p class="fs-16 fw-medium text-secondary">A new user added in Fila</p>
-                                                                    <span class="fs-14 fw-medium">3 hrs ago</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
-                                                    <div class="notification-menu">
-                                                        <a href="notifications.html" class="dropdown-item">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <i class="material-symbols-outlined text-success">mark_email_unread</i>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-3">
-                                                                    <p class="fs-16 fw-medium text-secondary">You have requested to withdrawal</p>
-                                                                    <span class="fs-14 fw-medium">1 day ago</span>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </div>
+                                                    
                                                 </div>
 
-                                                <a href="notifications.html" class="dropdown-item text-center text-primary d-block view-all fw-medium rounded-bottom-3">
+                                                <a href="javascript:void(0)" class="dropdown-item text-center text-primary d-block view-all fw-medium rounded-bottom-3">
                                                     <span>See All Notifications </span>
                                                 </a>
                                             </div>
                                         </div>
-                                    </li>
+                                    </li> -->
                                     <li class="header-right-item">
                                         <div class="dropdown admin-profile">
                                             <div class="d-xxl-flex align-items-center bg-transparent border-0 text-start p-0 cursor dropdown-toggle" data-bs-toggle="dropdown">
                                                 <div class="flex-shrink-0 position-relative">
-                                                    <img class="rounded-circle admin-img-width-for-mobile" style="width: 40px; height: 40px;" src="../../../images/admin.png" alt="admin">
+                                                    <img class="rounded-circle admin-img-width-for-mobile" style="width: 40px; height: 40px;" src="{{ asset('images/admin.png')}}" alt="admin">
                                                     <span class="d-block bg-success-60 border border-2 border-white rounded-circle position-absolute end-0 bottom-0" style="width: 11px; height: 11px;"></span>
                                                 </div>
                                             </div>
@@ -238,7 +90,7 @@
                                             <div class="dropdown-menu border-0 bg-white dropdown-menu-end">
                                                 <div class="d-flex align-items-center info">
                                                     <div class="flex-shrink-0">
-                                                        <img class="rounded-circle admin-img-width-for-mobile" style="width: 40px; height: 40px;" src="../../../images/admin.png" alt="admin">
+                                                        <img class="rounded-circle admin-img-width-for-mobile" style="width: 40px; height: 40px;" src="{{ asset('images/admin.png')}}" alt="admin">
                                                     </div>
                                                     <div class="flex-grow-1 ms-10">
                                                         <h3 class="fw-medium fs-17 mb-0">{{session('user')->nome.' '.session('user')->cognome}}</h3>
@@ -247,17 +99,19 @@
                                                 </div>
                                                 <ul class="admin-link mb-0 list-unstyled">
                                                     <li>
-                                                        <a class="dropdown-item admin-item-link d-flex align-items-center text-body" href="/account/1/{{session('user')->id}}">
+                                                        <a class="dropdown-item admin-item-link d-flex align-items-center text-body" href="{{ url('/account/1/'.session('user')->id)}}">
                                                             <i class="material-symbols-outlined">person</i>
                                                             <span class="ms-2">Account</span>
                                                         </a>
                                                     </li>
+                                                    @if(session('user')->type == '0')
                                                     <li>
-                                                        <a class="dropdown-item admin-item-link d-flex align-items-center text-body" href="settings.html">
+                                                        <a class="dropdown-item admin-item-link d-flex align-items-center text-body" href="{{ url('/impostazioni')}}">
                                                             <i class="material-symbols-outlined">settings</i>
                                                             <span class="ms-2">Settings</span>
                                                         </a>
                                                     </li>
+                                                    @endif
                                                     <!-- <li>
                                                         <a class="dropdown-item admin-item-link d-flex align-items-center text-body" href="tickets.html">
                                                             <i class="material-symbols-outlined">info</i>
@@ -265,7 +119,7 @@
                                                         </a>
                                                     </li> -->
                                                     <li>
-                                                        <a class="dropdown-item admin-item-link d-flex align-items-center text-body" href="/logout">
+                                                        <a class="dropdown-item admin-item-link d-flex align-items-center text-body" href="{{ url('/logout')}}">
                                                             <i class="material-symbols-outlined">logout</i>
                                                             <span class="ms-2">Logout</span>
                                                         </a>

@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('codice',20)->index()->nullable();
             $table->string('descrizione',50)->nullable();
             $table->decimal('totale')->default(0);
+            $table->text('note')->nullable();
             $table->timestamps();
         });
     }

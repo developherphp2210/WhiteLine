@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\ArticoliController;
 use App\Http\Controllers\ClientiController;
+use App\Http\Controllers\ImpostazioniController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\StampaController;
 use App\Http\Controllers\TordiniController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\AccesstoWeb;
@@ -51,3 +53,17 @@ Route::post('/articoloupdate/{id}',[ArticoliController::class,'update']);
 
 Route::get('/lista_ordini',[TordiniController::class,'index']);
 Route::get('/nuovo_ordine',[TordiniController::class,'indexNew']);
+Route::get('/ordine_veloce',[TordiniController::class,'fast_order']);
+Route::get('/rigotmpdelete/{id}',[TordiniController::class,'destroyTmp']);
+Route::get('/deltmporder',[TordiniController::class,'destryOrderTmp']);
+Route::post('/associaOrdine',[TordiniController::class,'associa']);
+Route::get('/schedaordine/{id}',[TordiniController::class,'show']);
+Route::get('/ordinedelete/{id}',[TordiniController::class,'destroy']);
+Route::post('/modificaordine/{id}',[TordiniController::class,'update']);
+
+Route::get('/impostazioni',[ImpostazioniController::class,'index']);
+Route::post('/impostazioniupdate/{id}',[ImpostazioniController::class,'update']);
+
+Route::get('/stampa_articoli',[ArticoliController::class,'stampa']);
+
+Route::post('/generastampa',[StampaController::class,'stampaArticoli']);

@@ -2,6 +2,9 @@
 
 namespace App\Mail;
 
+use App\Models\Cordini;
+use App\Models\Impostazioni;
+use App\Models\Tordini;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -16,10 +19,12 @@ class InvioOrdine extends Mailable
     /**
      * Create a new message instance.
      */
-    public $idordine = '';
-    public function __construct($idordine)
+    public $ordine = [];
+    public function __construct($dati)
     {
-        $this->idordine = $idordine;
+        $this->ordine = $dati;
+        $this->ordine['imp'] = Impostazioni::GetImp(1);
+        
     }
 
     /**
@@ -40,7 +45,9 @@ class InvioOrdine extends Mailable
         return new Content(
             view: 'email.invioordine',
             with: [
-                'idordine' => $this->idordine                
+                'testata' => $this->ordine['testata'],
+                'corpo' => $this->ordine['corpo'],
+                'imp' =>  $this->ordine['imp']               
             ]
         );
     }

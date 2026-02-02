@@ -6,7 +6,7 @@
             <div class="main-content d-flex flex-column">
             <x-Sidenav></x-Sidenav>
             @if($dati['page'] == '1')
-                <x-AccountPage></x-AccountPage>
+                <x-AccountPage :$dati></x-AccountPage>
             @else
                 <x-CambioPassword></x-CambioPassword>
             @endif

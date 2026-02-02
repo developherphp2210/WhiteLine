@@ -10,7 +10,7 @@
 
             </div>
 
-            <a href="/nuovoutente" class="text-primary fs-16 text-decoration-none" data-bs-toggle="modal" data-bs-target="#InserisciDati">+ Aggiungi Cliente</a>
+            <a href="javascript:void(0)" class="text-primary fs-16 text-decoration-none" data-bs-toggle="modal" data-bs-target="#InserisciDati">+ Aggiungi Cliente</a>
         </div>
 
         <div class="default-table-area mx-minus-1 table-contact-list">
@@ -19,7 +19,8 @@
                     <thead>
                         <tr>
                             <th scope="col" class="fw-medium">Codice</th>
-                            <th scope="col" class="fw-medium">Nominativo</th>
+                            <th scope="col" class="fw-medium">Ragione Sociale</th>
+                            <th scope="col" class="fw-medium">Referente</th>
                             <th scope="col" class="fw-medium">Email</th>
                             <th scope="col" class="fw-medium">Città</th>
                             <th scope="col" class="fw-medium">Telefono</th>
@@ -34,25 +35,26 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="flex-shrink-0">
-                                        <img src="../../../storage/{{$cliente->image}}" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
+                                        <img src="{{ asset('/storage/'.$cliente->image)}}" class="rounded-circle" style="width: 35px; height: 35px;" alt="user15">
                                     </div>
                                     <div class="flex-grow-1 ms-12">
                                         <h4 class="fw-medium fs-16 mb-0">{{$cliente->ragione_sociale}}</h4>
                                     </div>
                                 </div>
                             </td>
+                            <td class="text-body">{{$cliente->nominativo}}</td>
                             <td class="text-body">{{$cliente->email}}</td>
                             <td class="text-body">{{$cliente->citta}}</td>
                             <td class="text-secondary">{{$cliente->cellulare}}</td>                            
                             <td class="text-body">{{$cliente->piva}}</td>
                             <td>
                                 <div class="d-flex justify-content-end" style="gap: 12px;">
-                                    <a href="/schedacliente/{{$cliente->id}}">
+                                    <a href="{{ url('/schedacliente/'.$cliente->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-success" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Scheda Utente">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
                                         </button>
                                     </a>
-                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l'Utente {{$cliente->ragione_sociale}} ? `)" href="/clientedelete/{{$cliente->id}}">
+                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l'Utente {{$cliente->ragione_sociale}} ? `)" href="{{ url('/clientedelete/'.$cliente->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                         </button>
@@ -99,13 +101,17 @@
                 <h1 class="modal-title fs-5" id="InserisciDatiLabel">Aggiungi nuovo Cliente</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="/clienteinsert" method="post">
+            <form action="{{ url('/clienteinsert')}}" method="post">
                 {{csrf_field()}}
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-12 col-xl-12">
+                        <div class="col-12 col-xl-6">
                             <label for="ragionesociale">Ragione Sociale *</label>
                             <input type="text" class="form-control" maxlength="50" required id="ragionesociale" name="ragione_sociale" placeholder="Campo Obbligatorio">
+                        </div>
+                        <div class="col-12 col-xl-6">
+                            <label for="nominativo">Nominativo</label>
+                            <input type="text" class="form-control" maxlength="50" required id="nominativo" name="nominativo" >
                         </div>                        
                     </div>
                     <div class="row mt-2">
@@ -138,9 +144,18 @@
                             <input type="text" class="form-control" id="email" name="email" required placeholder="Campo Obbligatorio">
                         </div>
                         <div class="col-12 col-xl-4 mt-2 mt-xl-0">
-                            <label for="piva">Partita IVA *</label>
-                            <input type="text" class="form-control" id="piva" name="piva" required placeholder="Campo Obbligatorio">
+                            <label for="piva">Partita IVA</label>
+                            <input type="text" class="form-control" id="piva" name="piva" >
                         </div>
+                    </div>
+                    <div class="row mt-xl-2">
+                        <label for="type">Tipologia Cliente</label>
+                        <select class="form-select form-control" name="type" id="type">
+                            <option value="1">PELLETTERIA</option>
+                            <option value="2">CALZATURE</option>
+                            <option value="3">ABBIGLIAMENTO</option>
+                            <option value="4">ALTRO</option>
+                        </select>
                     </div>
                 </div>
                 <div class="modal-footer">

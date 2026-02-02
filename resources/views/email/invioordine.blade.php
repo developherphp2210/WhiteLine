@@ -5,334 +5,145 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="x-apple-disable-message-reformatting">    
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Empire Concept Store Invio Ordine</title>
-    <style type="text/css">
-        @media only screen and (min-width: 620px) {
-            .u-row {
-                width: 600px !important;
-            }
-
-            .u-row .u-col {
-                vertical-align: top;
-            }
-
-            .u-row .u-col-100 {
-                width: 600px !important;
-            }
-
+    <title>White Line Ordine n° {{$testata->numero}}</title>
+    <style>
+        .boxheader {
+            float: left;
+            width: 50%;            
         }
-
-        @media (max-width: 620px) {
-            .u-row-container {
-                max-width: 100% !important;
-                padding-left: 0px !important;
-                padding-right: 0px !important;
-            }
-
-            .u-row .u-col {
-                min-width: 320px !important;
-                max-width: 100% !important;
-                display: block !important;
-            }
-
-            .u-row {
-                width: 100% !important;
-            }
-
-            .u-col {
-                width: 100% !important;
-            }
-
-            .u-col>div {
-                margin: 0 auto;
-            }
+        .header {
+            width: 100%;
+            margin-bottom: 7px;
         }
-
-        body {
-            margin: 0;
-            padding: 0;
+        .box {
+            height: 20px;
+            width: 80%;
+            font-size: medium;            
+            color: white;
+            padding: 4px;
+            background-color: rgb(9, 6, 153);
         }
-
-        table,
-        tr,
-        td {
-            vertical-align: top;
-            border-collapse: collapse;
+        table {
+            width: 100%;            
         }
-
-        p {
-            margin: 0;
+        .rigo {
+            border-left: 1px solid black;
+            border-bottom: 1px solid gray;
+        }        
+        .price {
+            text-align: right;            
         }
-
-        .ie-container table,
-        .mso-container table {
-            table-layout: fixed;
+        .totalprice {
+            text-align: right;
+            background-color: rgb(230, 230, 230);
+            border-left: 1px solid black;
+            border-bottom: 1px solid gray; 
+            border-right: 1px solid black;
         }
-
-        * {
-            line-height: inherit;
+        .qt {
+            text-align: center;
         }
-
-        a[x-apple-data-detectors='true'] {
-            color: inherit !important;
-            text-decoration: none !important;
+        .tablehead {
+            background-color: rgb(9, 6, 153);
+            height: 20px;
+            font-size: medium;            
+            color: white;
         }
-
-        @media (max-width: 480px) {
-            .hide-mobile {
-                max-height: 0px;
-                overflow: hidden;
-                display: none !important;
-            }
+        .subtotal {
+            width: 75%;
+            margin-left: 25%;
         }
-
-        table,
-        td {
-            color: #000000;
+        .subtotal_1 {
+            text-align: left;
+            width: 50%;
         }
-
-        #u_body a {
-            color: #0000ee;
-            text-decoration: underline;
+        body { 
+            counter-increment: pageplus1, page; 
+            counter-reset: pageplus1 1; 
         }
-
-        @media (max-width: 480px) {
-            #u_content_image_1 .v-src-width {
-                width: auto !important;
-            }
-
-            #u_content_image_1 .v-src-max-width {
-                max-width: 87% !important;
-            }
-
-            #u_content_heading_1 .v-container-padding-padding {
-                padding: 40px 10px 0px !important;
-            }
-
-            #u_content_text_2 .v-container-padding-padding {
-                padding: 5px 10px 10px !important;
-            }
-
-            #u_content_text_deprecated_1 .v-container-padding-padding {
-                padding: 40px 10px 10px !important;
-            }
-
-            #u_content_menu_1 .v-padding {
-                padding: 5px 10px !important;
-            }
+        #footer {
+            position: fixed;
+            left: 20px;
+            bottom: 0;
+            text-align: center;
         }
+        #footer .page:after {
+            content: counter(page);
+        }
+        #footer .pageplus1:after {
+            content: counter(pageplus1);
+        }
+        
     </style>
-    <link href="https://fonts.googleapis.com/css?family=Raleway:400,700&display=swap" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700&display=swap" rel="stylesheet" type="text/css"><!--<![endif]-->
-
 </head>
-
-<body class="clean-body u_body" style="margin: 0;padding: 0;-webkit-text-size-adjust: 100%;background-color: #ecf0f1;color: #000000">    
-    <table id="u_body" style="border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;min-width: 320px;Margin: 0 auto;background-color: #ecf0f1;width:100%" cellpadding="0" cellspacing="0">
-        <tbody>
-            <tr style="vertical-align: top">
-                <td style="word-break: break-word;border-collapse: collapse !important;vertical-align: top">                    
-                    <div class="u-row-container" style="padding: 0px;background-color: transparent">
-                        <div class="u-row" style="margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;">
-                            <div style="border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;">                                
-                                <div class="u-col u-col-100" style="max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;">
-                                    <div style="background-color: #ffffff;height: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;">                                        
-                                        <div style="box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;">
-                                            <table id="u_content_image_1" style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:60px 0px 0px;font-family:'Raleway',sans-serif;" align="left">
-
-                                                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
-                                                                <tr>
-                                                                    <td style="padding-right: 0px;padding-left: 0px;" align="center">
-
-                                                                        <img align="center" border="0" src="https://www.empireconceptstore.com/image/banner_email.jpeg" alt="image" title="image" style="outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: inline-block !important;border: none;height: auto;float: none;width: 74%;max-width: 444px;" width="444" class="v-src-width v-src-max-width" />
-
-                                                                    </td>
-                                                                </tr>
-                                                            </table>
-
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-
-                                            <table style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:0px;font-family:'Raleway',sans-serif;" align="left">
-
-                                                            <table height="0px" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;border-top: 3px solid #ecf0f1;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%">
-                                                                <tbody>
-                                                                    <tr style="vertical-align: top">
-                                                                        <td style="word-break: break-word;border-collapse: collapse !important;vertical-align: top;font-size: 0px;line-height: 0px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%">
-                                                                            <span>&#160;</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>                            
-                                        </div>
-                                    </div>
-                                </div>                                
-                            </div>
-                        </div>
-                    </div>
-                    <div class="u-row-container" style="padding: 0px;background-color: transparent">
-                        <div class="u-row" style="margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;">
-                            <div style="border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;">                                
-                                <div class="u-col u-col-100" style="max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;">
-                                    <div style="background-color: #ffffff;height: 100%;width: 100% !important;">                                        
-                                        <div style="box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;">
-                                            <table id="u_content_heading_1" style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:30px 10px 5px;font-family:'Raleway',sans-serif;" align="left">
-                                                            <h1 style="margin: 0px; color: #f35900; line-height: 140%; text-align: center; word-wrap: break-word; font-family: 'Playfair Display',serif; font-size: 26px; font-weight: 400;"><strong>Il tuo Ordine è stato Registrato Correttamente</strong></h1>                                                            
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                            
-                                            <table style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:10px 10px 0px;font-family:'Raleway',sans-serif;" align="left">                                        
-                                                            <div align="center">                                                                
-                                                                <a href="{{url('/empire/storage/app/public/pdf/ordine').$idordine}}.pdf" target="_blank" class="v-button" style="box-sizing: border-box;display: inline-block;text-decoration: none;-webkit-text-size-adjust: none;text-align: center;color: #FFFFFF; background-color: #f35900; border-radius: 4px;-webkit-border-radius: 4px; -moz-border-radius: 4px; width:auto; max-width:100%; overflow-wrap: break-word; word-break: break-word; word-wrap:break-word; mso-border-alt: none;font-size: 14px;">
-                                                                    <span class="v-padding" style="display:block;padding:10px 20px;line-height:120%;"><span style="line-height: 16.8px;">Scarica il PDF</span></span>
-                                                                </a>                                                                
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>                                            
-                                        </div>
-                                    </div>
-                                </div>                            
-                            </div>
-                        </div>
-                    </div>
-                    <div class="u-row-container" style="padding: 0px;background-color: transparent">
-                        <div class="u-row" style="margin: 0 auto;min-width: 320px;max-width: 600px;overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;background-color: transparent;">
-                            <div style="border-collapse: collapse;display: table;width: 100%;height: 100%;background-color: transparent;">                                
-                                <div class="u-col u-col-100" style="max-width: 320px;min-width: 600px;display: table-cell;vertical-align: top;">
-                                    <div style="background-color: #ffffff;height: 100%;width: 100% !important;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;">                                        
-                                        <div style="box-sizing: border-box; height: 100%; padding: 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;border-right: 0px solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;">
-                                            <table id="u_content_text_deprecated_1" style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:40px 80px 10px;font-family:'Raleway',sans-serif;" align="left">
-                                                            <div style="font-size: 14px; line-height: 160%; text-align: center; word-wrap: break-word;">
-                                                                <p style="font-size: 14px; line-height: 160%;">Se avete domande, vi preghiamo di inviarci un'e-mail a <a rel="noopener" href="{{url('/contatti')}}" target="_blank">info@empireconceptstore.com</a></p>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                            <table style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:20px 0px;font-family:'Raleway',sans-serif;" align="left">
-                                                            <table height="0px" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;border-top: 1px solid #BBBBBB;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%">
-                                                                <tbody>
-                                                                    <tr style="vertical-align: top">
-                                                                        <td style="word-break: break-word;border-collapse: collapse !important;vertical-align: top;font-size: 0px;line-height: 0px;mso-line-height-rule: exactly;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%">
-                                                                            <span>&#160;</span>
-                                                                        </td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                            <table style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:10px;font-family:'Raleway',sans-serif;" align="left">
-                                                            <div align="center">
-                                                                <div style="display: table; max-width:187px;">                                        
-                                                                    <table align="left" border="0" cellspacing="0" cellpadding="0" width="32" height="32" style="width: 32px !important;height: 32px !important;display: inline-block;border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;margin-right: 15px">
-                                                                        <tbody>
-                                                                            <tr style="vertical-align: top">
-                                                                                <td align="left" valign="middle" style="word-break: break-word;border-collapse: collapse !important;vertical-align: top">
-                                                                                    <a href="https://www.facebook.com/profile.php?id=61560285444110" title="Facebook" target="_blank">
-                                                                                        <img src="{{url('/image/facebook.png')}}" alt="Facebook" title="Facebook" width="32" style="outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: block !important;border: none;height: auto;float: none;max-width: 32px !important">
-                                                                                    </a>
-                                                                                </td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>                                                                                                                                                                                                                                                                                                                                                 
-                                                                    <table align="left" border="0" cellspacing="0" cellpadding="0" width="32" height="32" style="width: 32px !important;height: 32px !important;display: inline-block;border-collapse: collapse;table-layout: fixed;border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;vertical-align: top;margin-right: 0px">
-                                                                        <tbody>
-                                                                            <tr style="vertical-align: top">
-                                                                                <td align="left" valign="middle" style="word-break: break-word;border-collapse: collapse !important;vertical-align: top">
-                                                                                    <a href="https://www.instagram.com/empire_beauty_bijoux?igsh=MW03bDF5dmxnZmp6YQ==" title="Instagram" target="_blank">
-                                                                                        <img src="{{url('/image/instagram.png')}}" alt="Instagram" title="Instagram" width="32" style="outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: block !important;border: none;height: auto;float: none;max-width: 32px !important">
-                                                                                    </a>
-                                                                                </td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>                                                                                                                                        
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                            <table id="u_content_menu_1" style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:10px;font-family:'Raleway',sans-serif;" align="left">
-                                                            <div class="menu" style="text-align:center">                                                                
-                                                                <a href="{{url('/')}}" target="_self" style="padding:5px 15px;display:inline-block;color:#000000;font-size:14px;text-decoration:none" class="v-padding">
-                                                                    Home
-                                                                </a>                                                                
-                                                                <span style="padding:5px 15px;display:inline-block;color:#000000;font-size:14px;" class="v-padding hide-mobile">
-                                                                    |
-                                                                </span>                                                                
-                                                                <a href="{{url('/accedi')}}" target="_self" style="padding:5px 15px;display:inline-block;color:#000000;font-size:14px;text-decoration:none" class="v-padding">
-                                                                    Account
-                                                                </a>                                                                                                                                
-                                                                <span style="padding:5px 15px;display:inline-block;color:#000000;font-size:14px;" class="v-padding hide-mobile">
-                                                                    |
-                                                                </span>                                                                
-                                                                <a href="{{url('/contatti')}}" target="_self" style="padding:5px 15px;display:inline-block;color:#000000;font-size:14px;text-decoration:none" class="v-padding">
-                                                                    Contact US
-                                                                </a>                                                                
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                            <table style="font-family:'Raleway',sans-serif;" role="presentation" cellpadding="0" cellspacing="0" width="100%" border="0">
-                                                <tbody>
-                                                    <tr>
-                                                        <td class="v-container-padding-padding" style="overflow-wrap:break-word;word-break:break-word;padding:10px 10px 40px;font-family:'Raleway',sans-serif;" align="left">
-                                                            <div style="font-size: 14px; line-height: 160%; text-align: center; word-wrap: break-word;">
-                                                                <p style="font-size: 14px; line-height: 160%;">Hai ricevuto questa email come utente registrato di <a rel="noopener" href="{{url('/')}}" target="_blank">empireconceptstore.com</a></p>
-                                                                <p style="font-size: 14px; line-height: 160%;">se non vuoi ricevere le nostre mail puoi <a rel="noopener" href="{{url('/disdici/').session('user')->id}}" target="_blank">annullare l'iscrizione</a> .</p>
-                                                                <p style="font-size: 14px; line-height: 160%;"> </p>
-                                                                <p style="font-size: 14px; line-height: 160%;">Via Aldo Moro,38 - Melfi (Pz) - All rights reserved</p>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>                                            
-                                        </div>
-                                    </div>
-                                </div>                                
-                            </div>
-                        </div>
-                    </div>       
-                </td>
-            </tr>
-        </tbody>
-    </table>    
+<body>
+<div style="height: 100%;">
+    <div style="width: 100%;">
+        <div class="boxheader">
+            <h3>{{$imp->rigo1}}</h2>        
+            <p style="font-size: small;">{{$imp->rigo2}}<br>{{$imp->rigo3}}<br>{{$imp->rigo4}} <strong>{{$imp->rigo5}}</strong></p>
+        </div>
+        <div class="boxheader" style="text-align: right;">
+            <h1>Ordine N° #{{$testata->numero}}</h1>
+            <h4>del {{date_format(date_create($testata->data_ordine),'d/m/Y')}}</h4>
+        </div>
+        <div style="clear:both;"></div>
+    </div>
+    <div style="width: 100%">
+        <div class="boxheader">
+            <div class="box">
+                <span style="margin-left: 4px;">Dati Cliente</span>
+            </div>
+            <div>
+            <p>{{$testata->ragione_sociale}}<br>{{$testata->indirizzo}}<br>{{$testata->cap.' '.$testata->citta.' '.$testata->prov}}</p>
+            <p>Tel: {{$testata->cellulare}}<br>E-Mail: {{$testata->email}}</p>
+            </div>
+        </div>        
+        <div style="clear:both;"></div>
+    </div>
+    <div style="padding: 3px;">
+        <table>
+            <thead class="tablehead">
+                <tr>
+                    <th style="width: 65%;">Articolo</th>
+                    <th style="width: 5%;">Qt</th>
+                    <th style="width: 15%;">Prezzo Unit.</th>                    
+                    <th style="width: 15%;">Totale</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($corpo as $body)
+                <tr>
+                    <td class="rigo">{{$body->descrizione}}</td>
+                    <td class="qt rigo">{{$body->quantita}}</td>                    
+                    <td class="price rigo">€ {{number_format($body->prezzo,2,',','.')}}</td>                    
+                    <td class="totalprice">€ {{number_format(($body->prezzo * $body->quantita),2,',','.')}}</td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top: 7px;padding: 3px;">        
+        <div class="boxheader price">
+            <table class="subtotal">                
+                <tbody>
+                    <tr>
+                        <td class="subtotal_1">Subtotale</td>
+                        <td class="price" style="width: 50%;">€ {{number_format($testata->totale,2,',','.')}}</td>                        
+                    </tr>
+                    <tr>
+                        <td class="subtotal_1">Spese di Spedizione</td>
+                        <td class="price" style="width: 50%;"></td>                        
+                    </tr>
+                    <tr>
+                        <td class="subtotal_1">Totale</td>
+                        <td class="price" style="width: 50%;">€ {{number_format($testata->totale,2,',','.')}}</td>                        
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="clear:both;"></div>
+    </div>
+</div>
 </body>
 </html>

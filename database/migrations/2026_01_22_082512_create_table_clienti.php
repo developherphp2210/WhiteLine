@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('clienti', function (Blueprint $table) {
             $table->id();
-            $table->string('codice',13)->index()->nullable();            
+            $table->string('codice',13)->index()->nullable();  
+            $table->string('nominativo',50)->index()->nullable();          
             $table->string('ragione_sociale',50);
             $table->string('email')->unique();                                                           
             $table->string('indirizzo',60)->nullable();
@@ -26,6 +27,7 @@ return new class extends Migration
             $table->string('piva',11)->nullable()->unique();
             $table->string('codfisc',16)->nullable()->unique();
             $table->string('pec')->nullable();
+            $table->smallInteger('type')->default(0);
             $table->timestamps();
         });
     }

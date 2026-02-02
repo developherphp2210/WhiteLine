@@ -7,7 +7,7 @@
                         <div class="col-lg-8">
                             <div class="card bg-white p-20 rounded-10 border border-white mb-4">
                                 <h3 class="mb-20">Informazioni</h3>
-                                <form action="/articoloupdate/{{$dati['dati']->id}}" method="post" enctype="multipart/form-data">
+                                <form action="{{ url('/articoloupdate/'.$dati['dati']->id)}}" method="post" enctype="multipart/form-data">
                                     {{csrf_field()}} 
                                     <div class="row">
                                         <div class="col-lg-12">
@@ -31,6 +31,15 @@
                                                             <div class="mb-20">
                                                                 <label class="label fs-16 mb-2">Codice</label>                                                
                                                                 <input type="text" class="form-control" name="codice" value="{{$dati['dati']->codice}}" id="codice" placeholder="Codice Cliente">                                                                                                    
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4">
+                                                            <div class="d-flex justify-content-end">                                                                
+                                                                <div class="form-check mb-0">
+                                                                    <input class="form-check-input" type="checkbox" name="attivo" {{($dati['dati']->attivo == '1') ? 'checked' : ''}}  id="active">
+                                                                    <label class="form-check-label">Attivo</label>
+                                                                </div>   
+                                                                
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
@@ -61,7 +70,12 @@
                                                 <input type="text" class="form-control" id="taglia" name="taglia" value="{{$dati['dati']->taglia}}">               
                                             </div>
                                         </div>                                        
-                                        
+                                        <div class="col-lg-4">
+                                            <div class="mb-20">
+                                                <label for="prezzo">Prezzo di Vendita</label>
+                                                <input type="text" min="0" step="0.01" class="form-control" id="prezzo" name="prezzo" value="{{number_format($dati['dati']->prezzo, 2, ",", ".")}}">               
+                                            </div>
+                                        </div>
                                         <div class="col-lg-12">
                                             <div class="d-flex gap-2 justify-content-end">
                                                 <button type="submit" class="btn btn-primary fw-normal text-white">Aggiorna Dati</button>                                                

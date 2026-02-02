@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Clienti;
+use App\Models\Cordini;
+use App\Models\Tmporder;
 use App\Models\Tordini;
 use Illuminate\Http\Request;
 
@@ -27,6 +29,50 @@ class TordiniController extends Controller
         return view('nuovoordine')->with(['title' => $title,'index' => '21','dati' => $dati]);
     }
 
+    public function fast_order()
+    {
+        $dati['dati'] = Tmporder::GetList(session('user')->id);
+        $dati['clienti'] = Clienti::GetList();
+        $title['titolo'] = 'Ordine Veloce';
+        $title['index'] = 2;                
+        return view('fastordine')->with(['title' => $title,'index' => '2','dati' => $dati]);
+    }
+
+    public function AumentaTmp(Request $request)
+    {
+        $result = [];            
+        try{            
+            $result['status'] = '200';
+            $result['result'] = 'true';            
+            $result['items'] = Tmporder::Aumenta($request->rigo_id);
+            $result['totrigo'] = Tmporder::Totrigo($request->rigo_id);
+            $result['totali'] = Tmporder::Totali($request->user_id);
+        } catch (\Throwable $th){
+            $result['status'] = '400';
+            $result['result'] = 'false';
+            $result['error'] = $th->getMessage();
+        }           
+        return $result;
+    }
+
+    public function DiminuisciTmp(Request $request)
+    {
+        $result = [];            
+        try{            
+            $result['status'] = '200';
+            $result['result'] = 'true';            
+            $result['items'] = Tmporder::Diminuisci($request->rigo_id);
+            $result['totrigo'] = Tmporder::Totrigo($request->rigo_id);
+            $result['totali'] = Tmporder::Totali($request->user_id);
+        } catch (\Throwable $th){
+            $result['status'] = '400';
+            $result['result'] = 'false';
+            $result['error'] = $th->getMessage();
+        }           
+        return $result;
+    }
+    
+
     /**
      * Show the form for creating a new resource.
      */
@@ -43,12 +89,28 @@ class TordiniController extends Controller
         
     }
 
+    public function associa(Request $request)
+    {
+        $tmp = Tordini::Associa(session('user')->id,$request);
+        $result['title'] = 'Aggiornamento Ordine';        
+        $result['message'] = $tmp['message'];
+        $result['error'] = $tmp['error'];
+        session()->flash('result',$result);
+        return redirect()->back();
+    }
+
+    
     /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
-        //
+        $dati['clienti'] = Clienti::GetList();
+        $dati['testata'] = Tordini::GetOrdineId($id);
+        $dati['corpo'] = Cordini::GetCorpoId($id);
+        $title['titolo'] = 'Ordine n° '.$dati['testata']->numero;
+        $title['index'] = 22;                
+        return view('schedaordine')->with(['title' => $title,'index' => '22','dati' => $dati]);
     }
 
     /**
@@ -64,7 +126,12 @@ class TordiniController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $tmp = Tordini::OrdineUpdate($request,$id);                
+        $result['title'] = 'Aggiornamento Ordine';        
+        $result['message'] = $tmp['message'];
+        $result['error'] = $tmp['error'];
+        session()->flash('result',$result);
+        return redirect()->back();
     }
 
     /**
@@ -72,6 +139,31 @@ class TordiniController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $tmp = Tordini::OrdineDelete($id);
+        $result['title'] = 'Aggiornamento Ordine';        
+        $result['message'] = $tmp['message'];
+        $result['error'] = $tmp['error'];
+        session()->flash('result',$result);
+        return redirect()->back();
+    }
+
+    public function destroyTmp(string $id)
+    {
+        $tmp = Tmporder::TmpDelete($id);                
+        $result['title'] = 'Aggiornamento Ordine';        
+        $result['message'] = $tmp['message'];
+        $result['error'] = $tmp['error'];
+        session()->flash('result',$result);
+        return redirect()->back();
+    }
+
+    public function destryOrderTmp()
+    {
+        $tmp = Tmporder::DeleteOrderTmp(session('user')->id);                
+        $result['title'] = 'Aggiornamento Ordine';        
+        $result['message'] = $tmp['message'];
+        $result['error'] = $tmp['error'];
+        session()->flash('result',$result);
+        return redirect()->back();
     }
 }

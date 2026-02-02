@@ -14,7 +14,7 @@
                                 </div>
                                 @endforeach              
                             @endif
-                            <form action="/resetpassword" method="get">
+                            <form action="{{ url('/resetpassword')}}" method="get">
                                 {{csrf_field()}}
                                 <div class="mb-20">
                                     <label class="label fs-16 mb-2">Indirizzo Email</label>
@@ -27,7 +27,7 @@
                                 <div class="mb-20">
                                     <button type="sumbit" class="btn btn-primary fw-normal text-white w-100" style="padding-top: 18px; padding-bottom: 18px;">Invia</button>
                                 </div>
-                                <a href="/index" class="text-decoration-none fs-16 text-primary d-flex align-items-center gap-1 justify-content-center">
+                                <a href="{{ url('/index')}}" class="text-decoration-none fs-16 text-primary d-flex align-items-center gap-1 justify-content-center">
                                     <i class="ri-arrow-left-s-line fs-22 position-relative top-2"></i>
                                     <span>Ritorna al Login</span>
                                 </a>

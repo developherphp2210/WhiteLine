@@ -13,7 +13,7 @@
                                 </div>
                                 @endforeach              
                             @endif
-                            <form novalidate action="/dologin" method="post">
+                            <form novalidate action="{{ url('/dologin')}}" method="post">
                             {{csrf_field()}}
                                 <div class="mb-20">
                                     <label class="label fs-16 mb-2">Indirizzo Email</label>
@@ -39,7 +39,7 @@
                                                 Ricordami
                                             </label>
                                         </div>
-                                        <a href="/recupera_password" class="fs-16 text-primary fw-normal text-decoration-none">Hai dimenticato la Password?</a>
+                                        <a href="{{ url('/recupera_password')}}" class="fs-16 text-primary fw-normal text-decoration-none">Hai dimenticato la Password?</a>
                                     </div>
                                 </div>
 

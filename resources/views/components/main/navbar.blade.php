@@ -2,7 +2,7 @@
         <div class="sidebar-area" id="sidebar-area">
             <div class="logo position-relative d-flex align-items-center justify-content-between">
                 <a href="/dashboard" class="d-block text-decoration-none position-relative">
-                    <img src="../../../images/logo-icon.png" alt="logo-icon">
+                    <img src="{{ asset('images/logo-icon.png')}}" alt="logo-icon">
                     <span class="logo-text text-secondary fw-semibold">WhiteLine</span>
                 </a> 
                 <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">
@@ -29,7 +29,7 @@
                             </a>
                             <ul class="menu-sub">                                
                                 <li class="menu-item">
-                                    <a href="/lista_utenti" class="menu-link {{($index == '51') ? 'active' : ''}}">
+                                    <a href="{{ url('/lista_utenti')}}" class="menu-link {{($index == '51') ? 'active' : ''}}">
                                         Lista Utenti
                                     </a>
                                 </li>                                
@@ -40,11 +40,17 @@
                         <span class="menu-title-text">MAIN</span>
                     </li>
                     <li class="menu-item {{($index == '1') ? 'open' : ''}}">
-                        <a href="/dashboard" class="menu-link {{($index == '1') ? 'active' : ''}}">
+                        <a href="{{ url('/dashboard')}}" class="menu-link {{($index == '1') ? 'active' : ''}}">
                             <span class="material-symbols-outlined menu-icon">dashboard</span>
                             <span class="title">DashBoard</span>
                         </a>
-                    </li>                    
+                    </li>
+                    <li class="menu-item {{($index == '2') ? 'open' : ''}}">
+                        <a href="{{ url('/ordine_veloce')}}" class="menu-link {{($index == '2') ? 'active' : ''}}" >
+                            <span class="material-symbols-outlined menu-icon">order_play</span>
+                            <span class="title">Ordine Fast</span>
+                        </a>                        
+                    </li>                     
 
                     <li class="menu-title small text-uppercase">
                         <span class="menu-title-text">Gestionale</span>
@@ -57,12 +63,12 @@
                         </a>
                         <ul class="menu-sub">                                
                             <li class="menu-item">
-                                <a href="/lista_clienti" class="menu-link {{($index == '11') ? 'active' : ''}}">
+                                <a href="{{ url('/lista_clienti')}}" class="menu-link {{($index == '11') ? 'active' : ''}}">
                                     Lista Clienti
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="/lista_articoli" class="menu-link {{($index == '12') ? 'active' : ''}}">
+                                <a href="{{ url('/lista_articoli')}}" class="menu-link {{($index == '12') ? 'active' : ''}}">
                                     Lista Articoli
                                 </a>
                             </li>                                
@@ -76,17 +82,29 @@
                         </a>
                         <ul class="menu-sub">                                
                             <li class="menu-item">
-                                <a href="/nuovo_ordine" class="menu-link {{($index == '21') ? 'active' : ''}}">
+                                <a href="{{ url('/nuovo_ordine')}}" class="menu-link {{($index == '21') ? 'active' : ''}}">
                                     Nuovo Ordine
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="/lista_ordini" class="menu-link {{($index == '22') ? 'active' : ''}}">
+                                <a href="{{ url('/lista_ordini')}}" class="menu-link {{($index == '22') ? 'active' : ''}}">
                                     Lista Ordini
                                 </a>
                             </li>                                
                         </ul>
                     </li>
+
+                    <li class="menu-title small text-uppercase">
+                        <span class="menu-title-text">Stampe</span>
+                    </li>
+
+                    <li class="menu-item {{($index == '30') ? 'open' : ''}}">
+                        <a href="{{ url('/stampa_articoli')}}" class="menu-link {{($index == '30') ? 'active' : ''}}">
+                            <span class="material-symbols-outlined menu-icon">print</span>
+                            <span class="title">Stampa Articoli</span>
+                        </a>
+                    </li>
+
                 </ul>
             </aside>
         </div>
