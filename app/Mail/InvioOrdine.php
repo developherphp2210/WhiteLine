@@ -23,7 +23,7 @@ class InvioOrdine extends Mailable
     public function __construct($dati)
     {
         $this->ordine = $dati;
-        $this->ordine['imp'] = Impostazioni::GetImp(1);
+        // $this->ordine['imp'] = Impostazioni::GetImp(1);
         
     }
 
@@ -47,7 +47,8 @@ class InvioOrdine extends Mailable
             with: [
                 'testata' => $this->ordine['testata'],
                 'corpo' => $this->ordine['corpo'],
-                'imp' =>  $this->ordine['imp']               
+                'imp' =>  $this->ordine['imp'],
+                'logo' => $this->ordine['logo']               
             ]
         );
     }

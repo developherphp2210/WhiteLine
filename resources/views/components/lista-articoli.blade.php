@@ -20,17 +20,17 @@
                         <tr>
                             <th scope="col" class="fw-medium">Codice</th>
                             <th scope="col" class="fw-medium">Descrizione</th>
-                            <th scope="col" class="fw-medium">Pellame</th>
+                            <th scope="col" class="fw-medium">Rifinizione</th>
                             <th scope="col" class="fw-medium">Colore</th>
                             <th scope="col" class="fw-medium">Taglia</th>                            
-                            <th scope="col" class="fw-medium">Prezzo</th>
+                            <th scope="col" class="fw-medium">Specie</th>
                             <th scope="col" class="fw-medium">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($dati['dati'] as $articolo)
                         <tr>
-                            <td class="text-body">#{{$articolo->codice}}</td>
+                            <td class="text-body">#{{$articolo->id}}</td>
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="flex-shrink-0">
@@ -41,10 +41,10 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="text-body">{{$articolo->pellame}}</td>
+                            <td class="text-body">{{$articolo->rifinizione}}</td>
                             <td class="text-body">{{$articolo->colore}}</td>
                             <td class="text-secondary">{{$articolo->taglia}}</td>                                                        
-                            <td class="text-secondary">{{number_format($articolo->prezzo, 2, ",", ".")}}</td>
+                            <td class="text-secondary">{{$articolo->specie}}</td>
                             <td>
                                 <div class="d-flex justify-content-end" style="gap: 12px;">
                                     <a href="{{ url('/schedaarticolo/'.$articolo->id)}}">
@@ -70,7 +70,7 @@
 <script>
     $(document).ready(function() {
         $('#lista').DataTable({
-            "lengthMenu": [5, 15, 25],
+            "lengthMenu": [25, 50, 100],
             "menu": false,
             "searching": false,
             "ordering": false,
@@ -118,23 +118,18 @@
                             </div>
                         </div>
                         <div class="col-12 col-xl-8">
-                            <div class="row">
-                                <div class="col-12 col-xl-4">
-                                    <label for="ragionesociale">Codice Articolo</label>
-                                    <input type="text" class="form-control" maxlength="15" required id="codice" name="codice" placeholder="Campo Obbligatorio">
-                                </div>
+                            <div class="row">                                
                                 <div class="col-12 mt-4">
                                     <label for="descrizione">Descrizione *</label>
                                     <input type="text" class="form-control" maxlength="50" required id="descrizione" name="descrizione" placeholder="Campo Obbligatorio">
                                 </div>
-
                             </div>
                             
                         </div>                        
                     </div>                    
                     <div class="row mt-xl-2">
                         <div class="col-12 col-xl-4 mt-2 mt-xl-0">
-                            <label for="pellame">Pellame</label>
+                            <label for="pellame">Rifinizione</label>
                             <input type="text" class="form-control" id="pellame" name="pellame">
                         </div>
                         <div class="col-12 col-xl-4 mt-2 mt-xl-0">
@@ -145,13 +140,21 @@
                             <label for="taglia">Taglia</label>
                             <input type="text" class="form-control" id="taglia" name="taglia">
                         </div>
-                    </div> 
-                    <div class="row tx-xl-2">
+                    </div>
+                    <div class="row mt-xl-2">
                         <div class="col-12 col-xl-4 mt-2 mt-xl-0">
-                            <label for="prezzo">Prezzo</label>
-                            <input type="number" min="0" class="form-control" id="prezzo" name="prezzo">                        
+                            <label for="specie">Specie</label>
+                            <input type="text" class="form-control" id="specie" name="specie">
                         </div>
-                    </div>                   
+                        <div class="col-12 col-xl-4 mt-2 mt-xl-0">
+                            <label for="stagione">Stagione</label>
+                            <input type="text" class="form-control" id="stagione" name="stagione">
+                        </div>
+                        <div class="col-12 col-xl-4 mt-2 mt-xl-0">
+                            <label for="barcode">Barcode</label>
+                            <input type="text" class="form-control" id="barcode" name="barcode">
+                        </div>
+                    </div>                      
                 </div>
                 <div class="modal-footer">                    
                     <button type="submit" class="btn btn-primary">Memorizza</button>

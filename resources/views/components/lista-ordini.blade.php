@@ -19,15 +19,14 @@
                             <th scope="col" class="fw-medium">Descrizione</th>
                             <th scope="col" class="fw-medium">Data</th>
                             <th scope="col" class="fw-medium">Cliente</th>
-                            <th scope="col" class="fw-medium">Utente</th>
-                            <th scope="col" class="fw-medium">Totale</th>                            
+                            <th scope="col" class="fw-medium">Utente</th>                                                       
                             <th scope="col" class="fw-medium">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($dati['dati'] as $ordine)
                         <tr>
-                            <td class="text-body">#{{$ordine->numero}}</td>
+                            <td class="text-body">{{$ordine->numero}}</td>
                             <td class="text-body">{{$ordine->descrizione}}</td>
                             <td class="text-body">{{date_format(date_create($ordine->data),'d/m/Y')}}</td>
                             <td>
@@ -40,8 +39,7 @@
                                     </div>
                                 </div>
                             </td>                                                        
-                            <td class="text-secondary">{{$ordine->utente}}</td>                            
-                            <td class="text-body">{{number_format($ordine->totale, 2, ",", ".")}}</td>
+                            <td class="text-secondary">{{$ordine->utente}}</td>                                                        
                             <td>
                                 <div class="d-flex justify-content-end" style="gap: 12px;">
                                     <a href="{{ url('/schedaordine/'.$ordine->id)}}">
@@ -49,7 +47,7 @@
                                             <i class="material-symbols-outlined fs-16 fw-normal text-primary">visibility</i>
                                         </button>
                                     </a>
-                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l' Ordine n° {{$ordine->codice}} ? `)" href="{{ url('/ordinedelete/'.$ordine->id)}}">
+                                    <a onclick="return confirm(`Sei sicuro di voler cancellare l' Ordine n° {{$ordine->numero}} ? `)" href="{{ url('/ordinedelete/'.$ordine->id)}}">
                                         <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                         </button>

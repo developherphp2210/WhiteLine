@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('rigo4',30)->nullable();
             $table->string('rigo5',30)->nullable();
             $table->string('rigo6',30)->nullable();
+            $table->string('logo',30)->nullable();
             $table->timestamps();
         });
     }

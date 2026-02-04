@@ -24,16 +24,13 @@
                                     <tr>
                                         <th scope="col" class="fw-medium">ID</th>
                                         <th scope="col" class="fw-medium">Prodotto</th>
-                                        <th scope="col" class="fw-medium">Quantità</th>
+                                        <!-- <th scope="col" class="fw-medium">Quantità</th>
                                         <th scope="col" class="fw-medium">Prezzo</th>
-                                        <th scope="col" class="fw-medium text-start">Totale</th>
+                                        <th scope="col" class="fw-medium text-start">Totale</th> -->
                                         <th></th>
                                     </tr>
                                 </thead>
-                                <tbody id="bodyList">
-                                    @php
-                                    $totale = 0;
-                                    @endphp
+                                <tbody id="bodyList">                                   
                                     @foreach($dati['dati'] as $dato)
                                     <tr>
                                         <td class="text-body">{{$dato->articolo_id}}</td>
@@ -47,7 +44,7 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-body">
+                                        <!-- <td class="text-body">
                                             <a title="Diminuisci Quantita" href="javascript:void(0)" onclick="DiminuisciQt({{$dato->id}})">
                                                 <div class="btn btn-items btn-items-decrease">-</div></a>
                                             <span id="qt{{$dato->id}}">{{$dato->quantita}}</span>
@@ -55,17 +52,14 @@
                                                 <div class="btn btn-items btn-items-increase">+</div></a>
                                         </td>
                                         <td class="text-body">€ {{number_format($dato->prezzo, 2, "," , ".")}}</td>
-                                        <td class="text-body text-start" id="totale{{$dato->id}}">€ {{number_format(($dato->prezzo * $dato->quantita), 2, "," , ".")}}</td>
-                                        <td><a onclick="return confirm('Sei sicuro di voler cancellare il rigo selezionato ? ')" href="{{ url('/rigotmpdelete/'.$dato->id)}}" title="Elimina Rigo">
+                                        <td class="text-body text-start" id="totale{{$dato->id}}">€ {{number_format(($dato->prezzo * $dato->quantita), 2, "," , ".")}}</td> -->
+                                        <td><a onclick="event.preventDefault();if (confirm('Sei sicuro di voler cancellare il rigo selezionato ? ') ){window.location.href = this.href;}" href="{{ url('/rigotmpdelete/'.$dato->id)}}" title="Elimina Rigo">
                                                 <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                                     <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                                 </button>
                                             </a>
                                         </td>
-                                    </tr>
-                                    @php
-                                    $totale = $totale + ($dato->prezzo * $dato->quantita);
-                                    @endphp
+                                    </tr>                                    
                                     @endforeach
                                 </tbody>
                             </table>
@@ -75,35 +69,20 @@
             </div>
             <div class="col-lg-4">
                 <div class="card bg-white rounded-10 border border-white mb-4">
-                    <h3 class="p-20">Riepilogo Ordine</h3>
-                    <div class="default-table-area mx-minus-1 table-order-summary">
+                    <h3 class="p-20">Note Cliente</h3>
+                    <div class="default-table-area mx-minus-1 table-order-summary">                        
                         <div class="table-responsive">
-                            <table class="table align-middle">
-                                <thead>
-                                    <tr>
-                                        <th scope="col" class="fw-medium">Descrizione</th>
-                                        <th scope="col" class="fw-medium">Prezzi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="text-body">Grand Totale :</td>
-                                        <td class="text-body" id="grtot">€ {{number_format($totale, 2, "," , ".")}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-body">Sconti :</td>
-                                        <td class="text-body" id="sct"></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-secondary">Subtotale :</td>
-                                        <td class="text-body" id="sbt">€ {{number_format($totale, 2, "," , ".")}}</td>
-                                    </tr>
-                                    <tr class="last-child-border-none">
-                                        <td class="text-secondary">Totale :</td>
-                                        <td class="text-body" id="totale">€ {{number_format($totale, 2, "," , ".")}}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                            <!-- <div class="row"> -->
+                                <div class="col-lg-12 p-2">                                
+                                    <textarea class="form-control" name="note" id="note"></textarea>
+                                </div>
+                                <div class="col-lg-12 p-2 mt-4">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" name="inviamailcli" id="inviamailcli">
+                                        <label for="inviamailcli" class="form-check-label">Invia Riepilogo al Cliente</label>
+                                    </div>
+                                </div>
+                            <!-- </div>                             -->
                         </div>
                     </div>
                     <div class="p-4 mt-4">

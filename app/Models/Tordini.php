@@ -29,7 +29,7 @@ class Tordini extends Model
 
     static function GetListAll()
     {
-        return Tordini::selectRaw("t_ordini.numero,t_ordini.id,t_ordini.data_ordine as data,t_ordini.descrizione,t_ordini.totale,(users.nome+' '+users.cognome) as Utente,clienti.ragione_sociale as cliente,clienti.image")        
+        return Tordini::selectRaw("t_ordini.numero,t_ordini.id,t_ordini.data_ordine as data,t_ordini.descrizione,t_ordini.totale,concat(users.nome,' ',users.cognome) as utente,clienti.ragione_sociale as cliente,clienti.image")        
                     ->join('clienti','clienti.id','=','t_ordini.cliente_id')
                     ->join('users','users.id','=','t_ordini.user_id')
                     ->get();
@@ -70,8 +70,8 @@ class Tordini extends Model
                 'numero' => Impostazioni::IncrementaContatore(1),
                 'data_ordine' => Date::now(),        
                 'user_id' => $user_id,
-                'cliente_id' => $dati->cliente,                
-                'totale' => Tmporder::Totali($user_id)->totale
+                'cliente_id' => $dati->cliente,                                
+                'note' => $dati->note
             ]);          
             $corpo = Tmporder::GetList($user_id);
             $order_id = $result['dati']->id;
@@ -84,12 +84,18 @@ class Tordini extends Model
                 ]);
             }
             Tmporder::DeleteOrderTmp($user_id);
+            $imp = Impostazioni::GetImp(1);
             $lista['testata'] = Tordini::GetOrdineId($order_id);
             $lista['corpo'] = Cordini::GetCorpoId($order_id);
-            $lista['imp'] = Impostazioni::GetImp(1);
+            $lista['imp'] = $imp;
+            $lista['logo'] = $imp->logo;          
             Mail::to(session('user')->email)->send(new InvioOrdine($lista));
+            if ($dati->inviamailcli == 'on'){
+                $cli = Clienti::GetMyClientID($dati->cliente);
+                Mail::to($cli->email)->send(new InvioOrdine($lista));
+            }
             $pdf = MyPdf::Create('pdf.ordine',$lista,'1');
-            $pdf->save(storage_path().'/app/public/pdf/ordine'.$order_id.'.pdf');             
+            $pdf->save(storage_path().'/app/public/pdf/ordine'.$lista['testata']->numero.'.pdf');             
             $result['error'] = 'false';
             $result['message'] = 'Ordine Registrato Correttamente';                        
         } catch (\Throwable $th) {

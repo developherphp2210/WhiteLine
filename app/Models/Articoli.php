@@ -15,14 +15,15 @@ class Articoli extends Model
 
     protected $fillable = [
         'id',
-        'codice',
-        'descrizione',
-        'pellame',
-        'colore',
-        'taglia',
-        'image',
         'attivo',
-        'prezzo'         
+        'descrizione',
+        'rifinizione',
+        'colore',
+        'taglia',            
+        'specie',
+        'stagione',
+        'barcode',
+        'image'     
     ];
 
     static function GetList()
@@ -35,17 +36,42 @@ class Articoli extends Model
         return Articoli::all();
     }
 
+    static function ArticoliCreateImport($data)
+    {
+        $result = [];
+        try {                          
+            $insert = [                
+                'descrizione' => $data[0],
+                'rifinizione' => $data[3],
+                'colore' => $data[1],
+                'taglia' => $data[2],
+                'specie' => $data[4],
+                'stagione' => $data[5],
+                'barcode' => $data[6],                 
+            ];            
+            $result['dati'] = Articoli::create($insert);            
+            $result['error'] = 'false';
+            $result['message'] = 'Articolo Registrato Correttamente';                        
+        } catch (\Throwable $th) {
+            $result['message'] = $th->getMessage();
+            $result['error'] = 'true';
+            MyLog::WriteLog($th->getMessage(),'0');
+        }    
+        return $result;
+    }
+
     static function ArticoliCreate($data)
     {
         $result = [];
         try {                          
-            $insert = [
-                'codice' => $data->codice,
+            $insert = [                
                 'descrizione' => $data->descrizione,
-                'pellame' => $data->pellame,
+                'rifinizione' => $data->rifinizione,
                 'colore' => $data->colore,
                 'taglia' => $data->taglia,
-                'prezzo' => str_replace(',','.',$data->prezzo)                 
+                'specie' => $data->specie,
+                'stagione' => $data->stagione,
+                'barcode' => $data->barcode,                 
             ];            
             $result['dati'] = Articoli::create($insert);
             if( $data->hasFile('photo') ) {
@@ -69,13 +95,14 @@ class Articoli extends Model
     {
         $result = [];              
         try {                                     
-            $upd = [
-                'codice' => $data->codice,
+            $upd = [                
                 'descrizione' => $data->descrizione,
-                'pellame' => $data->pellame,
+                'rifinizione' => $data->rifinizione,
                 'colore' => $data->colore,
                 'taglia' => $data->taglia,
-                'prezzo' => str_replace(',','.',$data->prezzo),
+                'specie' => $data->specie,
+                'stagione' => $data->stagione,
+                'barcode' => $data->barcode,    
                 'attivo' => ($data->attivo == 'on') ? 1 : 0,  
             ];
             if( $data->hasFile('photo') ) {

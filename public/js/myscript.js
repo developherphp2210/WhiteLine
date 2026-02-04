@@ -53,7 +53,7 @@ function TotRigo(idrigo,totale)
 {
     document.querySelector('#totale'+idrigo).innerHTML = `€ ${parseFloat(totale).toFixed(2)}`;
 }
-// const baseUrl = 'www.softwarehouserionero.it/whiteline';
+const baseUrl = 'www.softwarehouserionero.it/whiteline';
 function rileva_qrcode()
 {
     Html5Qrcode.getCameras().then(cameras => {
@@ -65,14 +65,15 @@ function rileva_qrcode()
             { fps: 10, qrbox: 250 },
             (decodedText) => {                
                 const params = new URLSearchParams(decodedText);                
-                var qt = prompt("Quantita ?",'1');
+                // var qt = prompt("Quantita ?",'1');
+                const qt = 1;
                 var id = params.get("codiceId");
                 var pos = {    
                     'articolo_id' : id,
                     'qt' : qt,
                     'user_id' : document.querySelector('#user_id').value,                            
                 };
-                fetch('/whiteline/api/articoloID',{
+                fetch('api/articoloID',{
                     method: 'post', 
                     headers: {
                         'Accept': 'application/json',
@@ -91,29 +92,22 @@ function rileva_qrcode()
                                                     <td class="text-body">${dati['id']}</td> 
                                                     <td class="text-body">
                                                         <div class="d-flex align-items-center">
-                                                            <a href="/schedaarticolo/${dati['id']}" class="flex-shrink-0">
+                                                            <a href="${baseUrl}/schedaarticolo/${dati['id']}" class="flex-shrink-0">
                                                                 <img src="../../../storage/${dati['image']}" style="width: 50px; height: 50px;" class="rounded-circle" alt="product6">
                                                             </a>
                                                             <div class="flex-grow-1 ms-12">
-                                                                <a href="/schedaarticolo/${dati['id']}" class="fs-16 text-secondary text-decoration-none hover-text fw-medium">${dati['descrizione']}</a>
+                                                                <a href="${baseUrl}/schedaarticolo/${dati['id']}" class="fs-16 text-secondary text-decoration-none hover-text fw-medium">${dati['descrizione']}</a>
                                                             </div>
                                                         </div>
-                                                    </td> 
-                                                    <td class="text-body">
-                                                        <a title="Diminuisci Quantita" href="javascript:void(0)" onclick="DiminuisciQt(${IDtmp['dati']['id']})"><div class="btn btn-items btn-items-decrease">-</div></a>    
-                                                            <span id="qt${IDtmp['dati']['id']}">${qt}</span> 
-                                                        <a title="Aumenta Quantita" href="javascript:void(0)" onclick="AumentaQt(${IDtmp['dati']['id']})"><div class="btn btn-items btn-items-increase">+</div></a>
-                                                    </td> 
-                                                    <td class="text-body">€ ${dati['prezzo']}</td> 
-                                                    <td class="text-body text-start">€ ${(parseFloat(dati['prezzo']) * parseFloat(qt)).toFixed(2)}</td>
-                                                    <td><a onclick="return confirm('Sei sicuro di voler cancellare il rigo selezionato ? ')" href="/rigotmpdelete/${IDtmp['dati']['id']}" title="Elimina Rigo">
+                                                    </td>                                                     
+                                                    <td><a onclick="event.preventDefault();if (confirm('Sei sicuro di voler cancellare il rigo selezionato ? ') ){window.location.href = this.href;}" href="/rigotmpdelete/${IDtmp['dati']['id']}" title="Elimina Rigo">
                                                             <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                                                 <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                                             </button>
                                                         </a>
                                                     </td> 
                                                 </tr>`;
-                        Totali(resp['totali']);                             
+                        // Totali(resp['totali']);                             
                     }else{
                         alert('ARTICOLO NON PRESENTE IN ANAGRAFICA');
                     }

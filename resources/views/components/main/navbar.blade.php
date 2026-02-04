@@ -2,7 +2,7 @@
         <div class="sidebar-area" id="sidebar-area">
             <div class="logo position-relative d-flex align-items-center justify-content-between">
                 <a href="/dashboard" class="d-block text-decoration-none position-relative">
-                    <img src="{{ asset('images/logo-icon.png')}}" alt="logo-icon">
+                    <img src="{{ asset('images/logo.png')}}" alt="logo-icon">
                     <span class="logo-text text-secondary fw-semibold">WhiteLine</span>
                 </a> 
                 <button class="sidebar-burger-menu-close bg-transparent py-3 border-0 opacity-0 z-n1 position-absolute top-50 end-0 translate-middle-y" id="sidebar-burger-menu-close">

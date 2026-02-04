@@ -69,7 +69,7 @@ class ArticoliController extends Controller
             $result['result'] = 'true';
             $result['items'] = Articoli::Show($request['articolo_id']);
             $result['tmpOrder'] = Tmporder::AddOrderId($request); 
-            $result['totali'] = Tmporder::Totali($request['user_id']);                       
+            // $result['totali'] = Tmporder::Totali($request['user_id']);                       
         } catch (\Throwable $th){
             $result['status'] = '400';
             $result['result'] = 'false';

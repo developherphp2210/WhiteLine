@@ -72,7 +72,7 @@
 <script>
     $(document).ready(function() {
         $('#lista').DataTable({
-            "lengthMenu": [5, 15, 25],
+            "lengthMenu": [25, 50, 100],
             "menu": false,
             "searching": false,
             "ordering": false,

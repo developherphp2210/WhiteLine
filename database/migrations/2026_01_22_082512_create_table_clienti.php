@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('cap',5)->nullable();
             $table->string('cellulare',15)->nullable();                        
             $table->string('prov',2)->nullable();
+            $table->string('ruolo',20)->nullable();
             $table->string('image',20)->nullable();
             $table->text('note')->nullable();
             $table->string('piva',11)->nullable()->unique();

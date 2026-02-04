@@ -7,6 +7,10 @@
     @page {
       margin: 3.5mm;
     }
+    .boxheader {
+            float: left;
+            width: 50%;            
+        }
     body {
       font-family: DejaVu Sans, sans-serif;
       font-size: 12px;
@@ -30,10 +34,10 @@
         font-size: 8px;
     }
     td {        
-        height: 55mm;
+        height: 62.5mm;
         padding: 2mm;
         vertical-align: top;
-        border: 1px solid #ccc;
+        /* border: 1px solid #ccc; */
         /* padding: 6px; */
         text-align: left;
         width: 33.33%;
@@ -60,10 +64,19 @@
                     <tr>                         
                 @endif                    
                     <td class="qr">
-                        <div>www.whiteline.it</div>
-                        <div>info@whiteline.it</div>
+                        <div style="width: 90%;">
+                            <div class="boxheader">                                
+                                <img src="{{ config('dompdf.image_path').$dato['logo'] }}" style="width: 80px;height:60px" >                                
+                            </div>
+                            <div class="boxheader">
+                                <div>{{$dato['imp']->rigo5}}</div>
+                                <div>{{$dato['imp']->rigo6}}</div>
+                            </div>
+                            
+                        </div>
+                        <div style="clear:both;"></div>
                         <div class="center">
-                        <img src="data:image/png;base64,{{$dato['qrcode']}}">
+                            <img src="data:image/png;base64,{{$dato['qrcode']}}">
                         </div>
                         <div class="titolo">{{$dato['dati']->descrizione}}</div>
                         <div class="info">{{$dato['dati']->pellame}}</div>

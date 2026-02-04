@@ -27,13 +27,13 @@
                                                 </div>
                                                 <div class="col-lg-8">
                                                     <div class="row">
-                                                        <div class="col-lg-8">
+                                                        <div class="col-lg-10">
                                                             <div class="mb-20">
-                                                                <label class="label fs-16 mb-2">Codice</label>                                                
-                                                                <input type="text" class="form-control" name="codice" value="{{$dati['dati']->codice}}" id="codice" placeholder="Codice Cliente">                                                                                                    
+                                                                <label class="label fs-16 mb-2">Descrizione</label>                                                
+                                                                <input type="text" class="form-control" name="descrizione" value="{{$dati['dati']->descrizione}}" id="descrizione" placeholder="Ragione Sociale">                                                                                                    
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-4">
+                                                        <div class="col-lg-2">
                                                             <div class="d-flex justify-content-end">                                                                
                                                                 <div class="form-check mb-0">
                                                                     <input class="form-check-input" type="checkbox" name="attivo" {{($dati['dati']->attivo == '1') ? 'checked' : ''}}  id="active">
@@ -41,21 +41,15 @@
                                                                 </div>   
                                                                 
                                                             </div>
-                                                        </div>
-                                                        <div class="col-lg-12">
-                                                            <div class="mb-20">
-                                                                <label class="label fs-16 mb-2">Descrizione</label>                                                
-                                                                <input type="text" class="form-control" name="descrizione" value="{{$dati['dati']->descrizione}}" id="descrizione" placeholder="Ragione Sociale">                                                                                                    
-                                                            </div>
-                                                        </div>
+                                                        </div>                                                        
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>                                        
                                         <div class="col-lg-4">
                                             <div class="mb-20">
-                                                <label for="pellame">Pellame</label>
-                                                <input type="text" class="form-control" id="pellame" name="pellame" value="{{$dati['dati']->pellame}}">                                                
+                                                <label for="rifinizione">Rifinizione</label>
+                                                <input type="text" class="form-control" id="rifinizione" name="rifinizione" value="{{$dati['dati']->rifinizione}}">                                                
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
@@ -72,8 +66,20 @@
                                         </div>                                        
                                         <div class="col-lg-4">
                                             <div class="mb-20">
-                                                <label for="prezzo">Prezzo di Vendita</label>
-                                                <input type="text" min="0" step="0.01" class="form-control" id="prezzo" name="prezzo" value="{{number_format($dati['dati']->prezzo, 2, ",", ".")}}">               
+                                                <label for="specie">Specie</label>
+                                                <input type="text" class="form-control" id="specie" name="specie" value="{{$dati['dati']->specie}}">                                                
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="mb-20">
+                                                <label for="stagione">Stagione</label>
+                                                <input type="text" class="form-control" id="stagione" name="stagione" value="{{$dati['dati']->stagione}}">                                               
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <div class="mb-20">
+                                                <label for="barcode">Barcode</label>
+                                                <input type="text" class="form-control" id="barcode" name="barcode" value="{{$dati['dati']->barcode}}">               
                                             </div>
                                         </div>
                                         <div class="col-lg-12">

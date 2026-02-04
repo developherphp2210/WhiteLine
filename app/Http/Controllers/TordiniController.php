@@ -15,7 +15,7 @@ class TordiniController extends Controller
      */
     public function index()
     {
-        $dati['dati'] = Tordini::GetListAll();
+        $dati['dati'] = (session('user')->type == 0) ? Tordini::GetListAll() : Tordini::GetListUser(session('user')->id); 
         $title['titolo'] = 'Lista Ordini';
         $title['index'] = 22;                
         return view('listaordini')->with(['title' => $title,'index' => '22','dati' => $dati]);
@@ -23,7 +23,7 @@ class TordiniController extends Controller
 
     public function indexNew()
     {
-        $dati['clienti'] = Clienti::GetList();
+        $dati['clienti'] = (session('user')->type == 0) ? Clienti::GetList() : Clienti::GetListUser(session('user')->id);
         $title['titolo'] = 'Nuovo Ordine';
         $title['index'] = 21;                
         return view('nuovoordine')->with(['title' => $title,'index' => '21','dati' => $dati]);
@@ -32,7 +32,7 @@ class TordiniController extends Controller
     public function fast_order()
     {
         $dati['dati'] = Tmporder::GetList(session('user')->id);
-        $dati['clienti'] = Clienti::GetList();
+        $dati['clienti'] = (session('user')->type == 0) ? Clienti::GetList() : Clienti::GetListUser(session('user')->id);
         $title['titolo'] = 'Ordine Veloce';
         $title['index'] = 2;                
         return view('fastordine')->with(['title' => $title,'index' => '2','dati' => $dati]);
@@ -105,7 +105,7 @@ class TordiniController extends Controller
      */
     public function show(string $id)
     {
-        $dati['clienti'] = Clienti::GetList();
+        $dati['clienti'] = (session('user')->type == 0) ? Clienti::GetList() : Clienti::GetListUser(session('user')->id);
         $dati['testata'] = Tordini::GetOrdineId($id);
         $dati['corpo'] = Cordini::GetCorpoId($id);
         $title['titolo'] = 'Ordine n° '.$dati['testata']->numero;
@@ -148,7 +148,7 @@ class TordiniController extends Controller
     }
 
     public function destroyTmp(string $id)
-    {
+    {        
         $tmp = Tmporder::TmpDelete($id);                
         $result['title'] = 'Aggiornamento Ordine';        
         $result['message'] = $tmp['message'];

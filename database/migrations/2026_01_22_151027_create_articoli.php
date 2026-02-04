@@ -12,15 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('articoli', function (Blueprint $table) {
-            $table->id();
-            $table->string('codice',20)->index();
+            $table->id();            
             $table->smallInteger('attivo',1)->default(1);
             $table->string('descrizione');
-            $table->string('pellame');
+            $table->string('rifinizione');
             $table->string('colore');
-            $table->string('taglia');
+            $table->string('taglia');            
+            $table->string('specie');
+            $table->string('stagione');
+            $table->string('barcode');
             $table->string('image',20)->nullable();
-            $table->decimal('prezzo')->default(0);
             $table->timestamps();
         });
     }

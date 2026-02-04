@@ -12,7 +12,7 @@ class ClientiController extends Controller
      */
     public function index()
     {
-        $dati['dati'] = Clienti::GetList();        
+        $dati['dati'] = (session('user')->type == '0') ? Clienti::GetList() : Clienti::GetListUser(session('user')->id);        
         $title['titolo'] = 'Lista Clienti';
         $title['index'] = 11;                
         return view('listaclienti')->with(['title' => $title,'index' => '11','dati' => $dati]);

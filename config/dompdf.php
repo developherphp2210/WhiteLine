@@ -13,14 +13,18 @@ return [
     */
     'show_warnings' => false,   // Throw an Exception on warnings from dompdf
 
-    'public_path' => resource_path('views'),  // Override the public path if needed
+    'image_path' => public_path('/'),
 
+    'public_path' => resource_path('views'),  // Override the public path if needed
+    
     /*
      * Dejavu Sans font is missing glyphs for converted entities, turn it off if you need to show € and £.
      */
     'convert_entities' => true,
 
     'options' => [
+        
+        'isRemoteEnabled' => false,
         /**
          * The location of the DOMPDF font directory
          *

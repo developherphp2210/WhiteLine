@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 mt-1">
     <h3 class="mb-0">Scheda Ordine N° {{$dati['testata']->numero}}</h3>
     <div class="d-flex justify-content-end gap-2">
-        <a href="{{ url('/storage/pdf/ordine'.$dati['testata']->id.'.pdf')}}" target="_blank"><button type="button" class="btn btn-warning fw-normal text-white">Scarica PDF</button></a>
+        <a href="{{ url('/storage/pdf/ordine'.$dati['testata']->numero.'.pdf')}}" target="_blank"><button type="button" class="btn btn-warning fw-normal text-white">Scarica PDF</button></a>
     </div>
 </div>
 
@@ -30,11 +30,7 @@
                             <button class="btn btn-outline-secondary" type="button" id="button-addon2" data-bs-toggle="modal" data-bs-target="#RicercaClienti"><span class="material-symbols-outlined">search</span></button>
                             <input id="idCli" type="hidden" name="cliente" value="{{$dati['testata']->cliente_id}}">
                         </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <label for="totale">Totale Ordine</label>
-                        <input type="text" readonly class="form-control text-end" id="totale" value="{{$dati['testata']->totale}}">
-                    </div>
+                    </div>                    
                     <div class="col-lg-12">
                         <label for="note">Note Libere</label>
                         <textarea name="note" class="form-control" id="note">{{$dati['testata']->note}}</textarea>
@@ -58,11 +54,8 @@
                         <thead>
                             <tr>
                                 <th scope="col" class="fw-medium">ID</th>
-                                <th scope="col" class="fw-medium">Prodotto</th>
-                                <th scope="col" class="fw-medium">Quantità</th>
-                                <th scope="col" class="fw-medium">Prezzo</th>
-                                <th scope="col" class="fw-medium text-start">Totale</th>
-                                <!-- <th></th> -->
+                                <th scope="col" class="fw-medium">Prodotto</th>                                
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody id="bodyList">                           
@@ -79,23 +72,23 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="text-body">
-                                    <!-- <a title="Diminuisci Quantita" href="javascript:void(0)" onclick="DiminuisciQt({{$dato->id}})">
+                                <!-- <td class="text-body">
+                                    <a title="Diminuisci Quantita" href="javascript:void(0)" onclick="DiminuisciQt({{$dato->id}})">
                                         <div class="btn btn-items btn-items-decrease">-</div>
-                                    </a> -->
+                                    </a>
                                     <span id="qt{{$dato->id}}">{{$dato->quantita}}</span>
-                                    <!-- <a title="Aumenta Quantita" href="javascript:void(0)" onclick="AumentaQt({{$dato->id}})">
+                                    <a title="Aumenta Quantita" href="javascript:void(0)" onclick="AumentaQt({{$dato->id}})">
                                         <div class="btn btn-items btn-items-increase">+</div>
-                                    </a> -->
+                                    </a>
                                 </td>
                                 <td class="text-body">€ {{number_format($dato->prezzo, 2, "," , ".")}}</td>
-                                <td class="text-body text-start" id="totale{{$dato->id}}">€ {{number_format(($dato->prezzo * $dato->quantita), 2, "," , ".")}}</td>
-                                <!-- <td><a onclick="return confirm('Sei sicuro di voler cancellare il rigo selezionato ? ')" href="/rigodelete/{{$dato->id}}" title="Elimina Rigo">
+                                <td class="text-body text-start" id="totale{{$dato->id}}">€ {{number_format(($dato->prezzo * $dato->quantita), 2, "," , ".")}}</td> -->
+                                <td><a onclick="return confirm('Sei sicuro di voler cancellare il rigo selezionato ? ')" href="/rigodelete/{{$dato->id}}" title="Elimina Rigo">
                                         <button class="bg-transparent p-0 border-0 hover-text-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Elimina">
                                             <i class="material-symbols-outlined fs-16 fw-normal text-body">delete</i>
                                         </button>
                                     </a> 
-                                </td>-->
+                                </td>
                             </tr>                            
                             @endforeach
                         </tbody>

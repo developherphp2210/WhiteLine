@@ -29,7 +29,8 @@ class Clienti extends Model
         'codfisc',
         'pec',
         'type',
-        'nominativo'
+        'nominativo',
+        'ruolo'
     ];
 
     static function GetList()
@@ -47,6 +48,42 @@ class Clienti extends Model
     static function GetMyClientID($id)
     {
         return Clienti::where('id',$id)->first();
+    }
+
+    static function ClienteCreateImport($data)
+    {
+        $result = [];
+        try {     
+            if ($cliente = Clienti::where('email',$data[5])->orWhere('piva',$data[3])->first()){                
+                $cliente->ragione_sociale = $data[2];
+                $cliente->nominativo =$data[0].' '.$data[1];                    
+                $cliente->note = $data[7];
+                $cliente->cellulare = $data[6];
+                $cliente->ruolo = $data[4];
+                $cliente->save;
+                MyLog::WriteLog($data[2].'update','0');         
+            }else{
+                MyLog::WriteLog($data[2],'0');         
+                $result['data'] = Clienti::create([
+                    'ragione_sociale' => $data[2],
+                    'nominativo' => $data[0].' '.$data[1],
+                    'email' => $data[5],                                                                                                   
+                    'note' => $data[7],                    
+                    'cellulare' => $data[6],
+                    'ruolo' => $data[4],                    
+                    'piva' => $data[3]
+                    ]);                        
+                $user = User::GetMyUser($data[8]);
+                CliUser::AddUserCli($result['data']->id,$user->id);            
+            }
+            $result['error'] = 'false';
+            $result['message'] = 'Cliente Registrato Correttamente';
+        } catch (\Throwable $th) {
+            $result['message'] = $th->getMessage();
+            $result['error'] = 'true';
+            MyLog::WriteLog($th->getMessage(),'0');
+        }    
+        return $result;
     }
 
     static function ClienteCreate($data)

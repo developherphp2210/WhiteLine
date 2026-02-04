@@ -23,7 +23,7 @@ class Tmporder extends Model
     {
         return Tmporder::where('tmporder.user_id',$user_id)
                     ->join('articoli','articoli.id','=','tmporder.articolo_id')
-                    ->selectRaw('tmporder.id,tmporder.articolo_id,articoli.image,articoli.descrizione,articoli.prezzo,tmporder.quantita')
+                    ->selectRaw('tmporder.id,tmporder.articolo_id,articoli.image,articoli.descrizione,tmporder.quantita')
                     ->orderBy('tmporder.id')
                     ->get();
     }
@@ -62,14 +62,7 @@ class Tmporder extends Model
         return $result;
     }
 
-    static function Totali($user_id)
-    {
-        return Tmporder::where('tmporder.user_id',$user_id)
-                    ->join('articoli','articoli.id','=','tmporder.articolo_id')
-                    ->selectRaw('SUM(tmporder.quantita * articoli.prezzo) as totale')
-                    ->first();
-    }
-
+    
     static function Aumenta($id)
     {
         return Tmporder::where('id',$id)->increment('quantita');

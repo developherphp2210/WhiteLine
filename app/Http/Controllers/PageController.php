@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tmporder;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -19,4 +20,6 @@ class PageController extends Controller
         $title['index'] = 0;
         return view('recovery')->with(['title' => $title]);    
     }
+
+    
 }

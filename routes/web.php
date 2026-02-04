@@ -8,6 +8,7 @@ use App\Http\Controllers\StampaController;
 use App\Http\Controllers\TordiniController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\AccesstoWeb;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Termwind\Components\Raw;
 
@@ -67,3 +68,4 @@ Route::post('/impostazioniupdate/{id}',[ImpostazioniController::class,'update'])
 Route::get('/stampa_articoli',[ArticoliController::class,'stampa']);
 
 Route::post('/generastampa',[StampaController::class,'stampaArticoli']);
+
